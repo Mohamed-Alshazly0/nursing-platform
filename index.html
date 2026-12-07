@@ -515,6 +515,71 @@ textarea.listening{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,
 .ar-home .row{flex-wrap:wrap}
 .inp{width:100%;background:var(--surface-2);border:1px solid var(--border-2);border-radius:var(--r-md);padding:11px 13px;color:var(--text);font:inherit;outline:none;transition:.15s}
 .inp:focus{border-color:var(--primary)}
+
+/* daily + board */
+.rank{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--surface-3);color:var(--muted);flex:none}
+.rank.r1{background:rgba(251,191,36,.18);color:var(--gold)}
+.rank.r2{background:rgba(203,213,225,.15);color:var(--silver)}
+.rank.r3{background:rgba(208,138,82,.18);color:var(--bronze)}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);margin-bottom:8px}
+.lrow.me{border-color:rgba(47,107,255,.55);background:var(--primary-soft)}
+.lrow.top{border-color:rgba(251,191,36,.5);background:linear-gradient(90deg,rgba(251,191,36,.12),transparent)}
+.lrow .n{flex:1 1;min-width:0;font-weight:700;display:flex;align-items:center;gap:6px}
+.lrow .n small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.lrow .p{font-weight:800;text-align:end}
+.lrow .p small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
+.model .lbl{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.empty{text-align:center;padding:26px 10px;color:var(--muted)}
+.lrow[data-act]{cursor:pointer}
+.rfg .rf-mini{color:rgba(255,255,255,.78)}
+.rf-mini{font-size:13px;color:var(--muted,#8a94a6)}
+:root[data-theme] .rfg .rf-mini,:root[data-theme] .rfg .rfg-ttl small{color:rgba(255,255,255,.78)}
+.r2-hero{background:var(--rf-grad);border:1px solid rgba(122,162,255,.3);border-radius:var(--r-lg);padding:18px;box-shadow:0 22px 46px -24px var(--primary-glow)}
+.r2-hero,.r2-hero b,.r2-hero h1,.r2-hero h2,.r2-hero h3{color:#fff}
+.r2-hero .rf-mini,.r2-hero small{color:rgba(255,255,255,.8)}
+.r2-big{font-size:34px;font-weight:800;line-height:1.1}
+.r2-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.r2-pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--rf-grad-btn);color:#fff;font-size:12px;font-weight:700}
+.rf-res .rf-mini{margin-top:4px}
+.ar-home .empty{opacity:.7}
+.ar-final .lrow,.ar-lobby .lrow{border-radius:16px;padding:12px 14px;background:rgba(148,163,210,.07)}
+.ar-final .lrow.me,.ar-lobby .lrow.me{background:linear-gradient(90deg,rgba(47,107,255,.28),rgba(47,107,255,.08));box-shadow:0 10px 26px -14px rgba(47,107,255,.9)}
+.ar-final .lrow .av,.ar-lobby .lrow .av{width:42px;height:42px;font-size:15px;box-shadow:0 0 0 2px rgba(91,140,255,.5)}
+.arena .empty .code#cd{font-size:150px;line-height:1.1;letter-spacing:0;margin-top:30px;background:linear-gradient(180deg,#fff,#7aa2ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(91,140,255,.8));animation:arpulse .8s ease-in-out infinite}
+.ar-live #lv .lrow{border-radius:14px}
+.ar-final .lrow.top{border-color:rgba(251,191,36,.7);background:linear-gradient(90deg,rgba(251,191,36,.22),transparent);box-shadow:0 10px 26px -14px rgba(251,191,36,.8)}
+.ar-final .rank{border-radius:10px;width:32px;height:32px;font-size:14px}
+.ar-final .lrow .p{font-size:20px;font-weight:900;color:#cfe0ff}
+.ar-final .lrow .n,.ar-lobby .lrow .n{flex-wrap:wrap;row-gap:0}
+.ar-final .lrow .n small,.ar-lobby .lrow .n small{flex-basis:100%}
+:where(#main) .lrow .n{flex-wrap:wrap;row-gap:0}
+:where(#main) .lrow .n small{flex-basis:100%}
+.lbv{margin-top:6px}
+.lbv em{font-style:normal;font-weight:800}
+.lbv .rk{min-width:24px;text-align:center}
+.lbv .rk,.lbv4 .lb4-head{font-weight:800;color:#8fb0ff}
+.lbv4 .lb4-head{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:2px 4px 12px}
+.lbv4 .lb4-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.lbv4 .lb4-row .rk{min-width:26px;font-size:17px}
+.lbv4 .trk{flex:1 1;height:44px;background:rgba(122,162,255,.07)}
+.lbv4 .trk,.lbv4 .trk i{position:relative;border-radius:99px;display:flex;align-items:center;min-width:0}
+.lbv4 .trk i{height:100%;background:linear-gradient(90deg,rgba(31,86,224,.5),#3b78ff);padding-inline:16px 40px;box-sizing:border-box}
+.lbv4 .top .trk i{background:linear-gradient(90deg,#1f56e0,#6aa2ff);box-shadow:0 0 26px -4px rgba(59,120,255,.9)}
+.lbv4 .trk i b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.lbv4 .lb4-row em{min-width:44px;text-align:end;font-size:13px}
+.lbv4 .me .trk{box-shadow:0 0 0 2px #3b78ff}
+.lbv4 .lb4-ch{margin:-4px 0 10px 34px}
+.lbv4 .end{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:flex}
+[dir=rtl] .lbv4 .end{right:auto;left:3px}
+.adm .lrow{padding:9px 12px;margin-bottom:6px;background:transparent;border-color:var(--border);transition:background .15s}
+.adm .lrow:hover{background:var(--surface-2)}
+.adm .lrow.top{border-color:rgba(47,107,255,.5)}
+.lbv4 .trk i.hascv{overflow:hidden;isolation:isolate;background-image:linear-gradient(90deg,rgba(24,64,170,.66),rgba(59,120,255,.3)),var(--cv,none);background-size:100% 100%,cover;background-position:50%}
+.lbv4 .top .trk i.hascv{background-image:linear-gradient(90deg,rgba(24,64,170,.58),rgba(106,162,255,.26)),var(--cv,none)}
+.lbv4 .trk i .cvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.6;pointer-events:none}
+.lbv4 .trk i.hascv:has(.cvv){background-image:var(--cv,none);background-size:cover}
+.lbv4 .trk i.hascv:has(.cvv):after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,64,170,.55),rgba(59,120,255,.22));pointer-events:none}
+.lbv4 .trk i.hascv b{text-shadow:0 1px 6px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
@@ -583,12 +648,19 @@ return `<h1 class="sec" style="margin-top:0">البطاقات</h1><p class="sub"
 <button class="card${flipped?' on':''}" data-flipc="1" style="width:100%;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:24px;text-align:center">
 <b style="font-size:18px;line-height:1.7">${esc(flipped?c.b:c.f)}</b><span class="sub" style="color:var(--muted);font-size:13px">${flipped?'اضغط للرجوع للسؤال':'اضغط للإجابة'}</span></button>
 <div class="row wrap" style="margin-top:14px;gap:10px"><button class="btn" data-cf="-1">‹ السابق</button><button class="btn" data-cf="1">التالي ›</button><button class="btn ghost" data-act="known">✓ عرفتها +١</button></div>`;};
-R.daily=()=>{const q=D.daily[0];return `<h1 class="sec" style="margin-top:0">التحدي اليومي</h1><div class="card"><p style="font-size:14.5px;line-height:1.8;margin:0 0 12px">${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="qopt" data-ans="daily" data-i="${j}" data-a="${q.a}">${esc(o)}</button>`).join('')}</div>`};
+R.daily=()=>{const q=D.daily[0]||{q:'',o:[],a:0};const k='d0';const sel=ST.ans[k];
+return `<div class="r2-hero"><div class="r2-row"><div><h1 style="margin:0">⚔️ التحدي اليومي</h1><div class="rf-mini">نفس الـ٥ أسئلة للكل النهارده. محاولة واحدة. بيتجدد منتصف الليل بتوقيت القاهرة.</div></div><span class="r2-pill">${new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}</span></div>
+<div class="row wrap mt"><span class="chip">أيام كمّلتها: ${ad(0)}</span><span class="chip">${ad(q.o.length)} اختيارات</span></div></div>
+<div class="card mt2"><p style="font-size:14.5px;line-height:1.8;margin:0 0 12px">${esc(q.q)}</p>${q.o.map((o,j)=>{let c='qopt';if(sel!=null){if(j===q.a)c+=' ok';else if(j===sel)c+=' bad'}return `<button class="${c}" data-ans="${k}" data-i="${j}" data-a="${q.a}">${esc(o)}</button>`}).join('')}</div>
+<h2 class="sec">لوحة النهارده</h2><div class="lb">${D.board.map((b,i)=>`<div class="lrow${i===0?' top':''}"><span class="rank r${i<3?i+1:''}">${ad(i+1)}</span><div class="n">${esc(b.name)}${b.me?' <span class="tag">أنت</span>':''}<small>النهارده</small></div><div class="p">${ad(b.pts)}<small>/٥</small></div></div>`).join('')}</div>`;};
 R.arena=()=>`<h1 class="sec" style="margin-top:0">ساحة الأصدقاء</h1><p class="sub" style="color:var(--muted)">اعمل روم أو ادخل بكود وتنافسوا على نفس الأسئلة</p>
 <div class="card"><h3>روم جديد</h3><div class="note">اللعب المباشر بيفتح لما نوصّل المزامنة. دلوقتي تقدر تجهّز الروم وتشوف شكل التحدي.</div>
 <div class="row wrap mt"><input class="inp" id="roomcode" placeholder="كود الروم" style="flex:1;min-width:140px"><button class="btn" data-act="join">دخول</button><button class="btn ghost" data-act="newroom">اعمل روم</button></div></div>
 <h2 class="sec">التحديات</h2><div class="card">${D.arena.map(a=>`<div class="li"><div class="t"><b>${esc(a.name)}</b><span>${ad(a.pts)} نقطة</span></div><button class="btn sm" data-act="challenge">تحدّاه</button></div>`).join('')}</div>`;
-R.board=()=>`<h1 class="sec" style="margin-top:0">المتصدرون</h1><div class="card">${D.board.map((b,i)=>`<div class="pod"><span class="pl" style="background:${i===0?'var(--gold)':'var(--surface-3)'};color:${i===0?'#20180a':'#fff'}">${i+1}</span><span style="flex:1"><b>${esc(b.name)}</b></span><span class="tag">${b.pts}</span></div>`).join('')}</div>`;
+R.board=()=>`<h1 class="sec" style="margin-top:0">المتصدرون</h1><p class="sub" style="color:var(--muted)">أعلى ١٠ لاعبين</p>
+<div class="seg mt" style="max-width:300px"><button class="${ST.bw?'':'on'}" data-act="ball">كل الأوقات</button><button class="${ST.bw?'on':''}" data-act="bweek">الأسبوع</button></div>
+<div class="lb mt2">${D.board.map((b,i)=>`<div class="lrow${i===0?' top':''}${b.me?' me':''}"><span class="rank r${i<3?i+1:''}">${ad(i+1)}</span><div class="n">${esc(b.name)}${b.me?' <span class="tag">أنت</span>':''}<small>${ad(b.pts)} نقطة</small></div><div class="p">${ad(b.pts)}</div></div>`).join('')}</div>
+<div class="note mt">تقدر تتحدى اللي فوقك مباشرة لو الفرق ≤ ١٥٠ نقطة. رفض التحدي = خصم ١٠ نقاط.</div>`;
 R.plan=()=>{const done=D.plan.filter(t=>ST.plan[t.id]).length;const pct=D.plan.length?Math.round(done/D.plan.length*100):0;
 return `<h1 class="sec" style="margin-top:0">خطتي</h1><p class="sub" style="color:var(--muted)">${ad(done)} من ${ad(D.plan.length)} خلصتهم</p>
 <div class="bar" style="margin:10px 0 16px"><i style="width:${pct}%"></i></div>
@@ -674,6 +746,8 @@ if(a==='known'){var d1=D.cards[0]||{items:[]};var n1=(d1.items||[]).length;if(!n
 if(a==='addtask'){var t=document.getElementById('newtask');if(t&&t.value.trim()){D.plan.push({id:'t'+Date.now(),title:t.value.trim()});t.value='';save();paint()}return}
 if(a==='newroom'||a==='join'||a==='challenge'){alert('اللعب المباشر بيفتح لما نوصّل المزامنة.');return}
 });
+
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='ball'){ST.bw=false;paint()}if(b.dataset.act==='bweek'){ST.bw=true;paint()}});
 </script>
 </body>
 </html>
