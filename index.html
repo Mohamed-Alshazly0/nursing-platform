@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0f1e" />
+<title>منصة التمريض — نسخة تجريبية</title>
+<style>
+:root{
+  --bg:#0a0f1e; --bg2:#0e1730; --card:#111c33; --card2:#16233d;
+  --line:rgba(150,170,215,.14); --line2:rgba(150,170,215,.26);
+  --ink:#eef2fb; --muted:#93a1c0; --faint:#64748f;
+  --gold:#f0c060; --gold2:#c99a34; --gold-soft:rgba(240,192,96,.14);
+  --ok:#38d39f; --bad:#f26d6d; --info:#5b8cff;
+  --r:16px; --r-lg:22px;
+  --sh:0 18px 40px -24px rgba(0,0,0,.9);
+  --font:system-ui,-apple-system,"Segoe UI",Tahoma,Roboto,Arial,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f4f6fb; --bg2:#e9edf7; --card:#ffffff; --card2:#f2f5fc;
+  --line:rgba(24,40,80,.10); --line2:rgba(24,40,80,.2);
+  --ink:#101a30; --muted:#5a6785; --faint:#8b96ad;
+  --gold:#b8860b; --gold2:#8a6410; --gold-soft:rgba(184,134,11,.12);
+  --sh:0 14px 30px -20px rgba(16,26,48,.5);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.ic{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.navlink .ic{width:17px;height:17px}
+.tabbar .ic{width:19px;height:19px}
+.sheet-grid .ic{width:20px;height:20px}
+.item .ico .ic{width:19px;height:19px}
+.play-btn .ic{width:17px;height:17px;stroke-width:2}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); background:var(--bg); color:var(--ink);
+  -webkit-text-size-adjust:100%;
+  background-image:
+    radial-gradient(700px 320px at 88% -8%, rgba(240,192,96,.10), transparent 62%),
+    radial-gradient(600px 300px at 6% 0%, rgba(91,140,255,.12), transparent 60%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;color:var(--gold)}
+
+.shell{display:flex;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.side{
+  width:250px;flex:0 0 250px;padding:18px 14px;display:flex;flex-direction:column;gap:14px;
+  border-inline-end:1px solid var(--line);background:rgba(9,14,28,.6);backdrop-filter:blur(8px);
+  position:sticky;top:0;height:100vh;overflow:auto;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 12px}
+.brand-mark{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:19px;
+  color:#20180a;background:linear-gradient(160deg,var(--gold),var(--gold2));box-shadow:0 8px 22px -10px rgba(240,192,96,.8)
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-txt b{font-size:15px}
+.brand-txt small{color:var(--faint);font-size:11.5px}
+.side-nav{display:flex;flex-direction:column;gap:3px}
+.navlink{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;color:var(--muted);
+  font-size:13.5px;border:1px solid transparent
+}
+.navlink i{font-style:normal;width:20px;text-align:center;opacity:.9}
+.navlink:hover{background:var(--card);color:var(--ink)}
+.navlink.on{background:var(--gold-soft);border-color:rgba(240,192,96,.35);color:var(--ink)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.ghost-btn{
+  background:transparent;border:1px solid var(--line2);color:var(--muted);padding:8px 10px;
+  border-radius:11px;font-size:12.5px
+}
+.ghost-btn:hover{color:var(--ink);border-color:var(--gold2)}
+.tiny{font-size:11px;color:var(--faint);margin:0;line-height:1.6}
+
+/* ---------- main ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;padding-bottom:78px}
+.top{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;background:rgba(10,15,30,.82);backdrop-filter:blur(10px)
+}
+:root[data-theme="light"] .top{background:rgba(244,246,251,.85)}
+.top-t{flex:1;min-width:0}
+.top h1{margin:0;font-size:19px;letter-spacing:-.2px}
+.top p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.pill{
+  font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid rgba(240,192,96,.35);
+  background:var(--gold-soft);color:var(--gold);white-space:nowrap
+}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);background:var(--card);
+  color:var(--ink);font-size:15px;display:none
+}
+.view{padding:18px;max-width:1080px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+/* ---------- cards ---------- */
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh)
+}
+.card h2{margin:0 0 4px;font-size:15.5px}
+.card .sub{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+.hero{
+  border-radius:var(--r-lg);padding:20px;border:1px solid rgba(240,192,96,.28);
+  background:linear-gradient(140deg, rgba(240,192,96,.16), rgba(91,140,255,.10) 55%, transparent);
+  box-shadow:var(--sh)
+}
+.hero h2{margin:0 0 6px;font-size:21px;letter-spacing:-.3px}
+.hero p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;max-width:56ch}
+.hero .row{margin-top:14px;display:flex;gap:9px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:10px 15px;
+  border-radius:12px;font-size:13px;font-weight:600
+}
+.btn.gold{background:linear-gradient(160deg,var(--gold),var(--gold2));color:#20180a;border-color:transparent}
+.btn.ghost{background:transparent;color:var(--muted);font-weight:500}
+.btn:hover{transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px}
+.stat b{display:block;font-size:19px;color:var(--gold)}
+.stat span{font-size:11.5px;color:var(--muted)}
+
+.list{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
+.item{
+  display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:var(--r);
+  background:var(--card2);border:1px solid var(--line)
+}
+.item:hover{border-color:var(--line2)}
+.item .ico{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold);font-size:17px
+}
+.item .txt{flex:1;min-width:0}
+.item .txt b{display:block;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .txt small{color:var(--muted);font-size:11.5px}
+.tag{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.tag.g{color:var(--ok);border-color:rgba(56,211,159,.4);background:rgba(56,211,159,.1)}
+.tag.w{color:var(--gold);border-color:rgba(240,192,96,.4);background:var(--gold-soft)}
+.empty{
+  border:1px dashed var(--line2);border-radius:var(--r);padding:18px;text-align:center;color:var(--faint);font-size:12.5px
+}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.section-head h2{margin:0;font-size:15.5px}
+.add-btn{
+  border:1px solid rgba(240,192,96,.45);background:var(--gold-soft);color:var(--gold);
+  padding:7px 12px;border-radius:11px;font-size:12.5px;font-weight:600
+}
+.demo-note{
+  display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--faint);
+  border-top:1px dashed var(--line);padding-top:10px;margin-top:12px;line-height:1.7
+}
+
+/* podcast player */
+.player{display:flex;flex-direction:column;gap:10px}
+.player .bar{display:flex;align-items:center;gap:10px}
+.play-btn{
+  width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:none;font-size:16px;
+  background:linear-gradient(160deg,var(--gold),var(--gold2));color:#20180a
+}
+.seek{flex:1;accent-color:var(--gold)}
+.time{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:42px;text-align:center}
+
+/* flashcards */
+.flip{
+  perspective:1000px;height:170px;cursor:pointer
+}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;border-radius:var(--r-lg);padding:18px;display:grid;place-items:center;
+  text-align:center;backface-visibility:hidden;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--card),var(--card2));font-size:15px;line-height:1.7
+}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(240,192,96,.14),var(--card2))}
+
+/* question */
+.qopt{
+  display:block;width:100%;text-align:start;padding:11px 13px;border-radius:12px;margin-bottom:8px;
+  border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:13.5px
+}
+.qopt:hover{border-color:var(--line2)}
+.qopt.ok{border-color:rgba(56,211,159,.5);background:rgba(56,211,159,.12)}
+.qopt.no{border-color:rgba(242,109,109,.5);background:rgba(242,109,109,.12)}
+
+/* bottom bar */
+.tabbar{
+  position:fixed;inset-inline:0;bottom:0;display:none;gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(10,15,30,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:30
+}
+:root[data-theme="light"] .tabbar{background:rgba(255,255,255,.95)}
+.tabbar a{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;
+  font-size:10px;color:var(--faint)
+}
+.tabbar a i{font-style:normal;font-size:17px}
+.tabbar a.on{color:var(--gold);background:var(--gold-soft)}
+
+/* sheet + modal */
+.sheet,.modal{position:fixed;inset:0;z-index:60;background:rgba(4,7,16,.66);display:flex;align-items:flex-end;justify-content:center}
+.modal{align-items:center;padding:16px}
+.sheet-in{
+  width:100%;max-width:520px;background:var(--bg2);border:1px solid var(--line2);
+  border-radius:22px 22px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))
+}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-head .icon-btn{display:grid;place-items:center}
+.sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sheet-grid a{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--muted);text-align:center
+}
+.sheet-grid a i{font-style:normal;font-size:19px}
+.modal-in{
+  width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--line2);border-radius:20px;
+  padding:18px;box-shadow:0 30px 60px -30px #000
+}
+.modal-in h3{margin:0 0 4px;font-size:16px}
+.modal-in p.hint{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.6}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea,.field select{
+  width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line2);
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px
+}
+.field textarea{min-height:76px;resize:vertical;line-height:1.6}
+.modal-actions{display:flex;gap:8px;margin-top:14px}
+.modal-actions .btn{flex:1}
+
+.toast{
+  position:fixed;bottom:96px;inset-inline:0;margin:auto;width:max-content;max-width:90%;
+  background:var(--gold);color:#20180a;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:600;
+  z-index:90;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)
+}
+.hr{height:1px;background:var(--line);margin:14px 0}
+
+@media (max-width:900px){
+  .side{display:none}
+  .side.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:50;width:82%;max-width:320px;height:100vh}
+  .tabbar{display:flex}
+  .icon-btn{display:grid;place-items:center}
+  .top{padding:12px 14px}
+  .top h1{font-size:17px}
+  .view{padding:14px;gap:12px}
+  .hero{padding:16px}
+  .hero h2{font-size:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#/home">
+      <span class="brand-mark">ن</span>
+      <span class="brand-txt"><b id="brandName">منصة التمريض</b><small id="brandTag">نسخة تجريبية</small></span>
+    </a>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <button class="ghost-btn" data-act="theme">تبديل الوضع</button>
+      <p class="tiny">كل المحتوى تجريبي ومحفوظ في ملف <code>content.json</code></p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" aria-label="القائمة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="top-t">
+        <h1 id="pageTitle">الرئيسية</h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="top-actions">
+        <span class="pill" id="ptsPill">٠ نقطة</span>
+      </div>
+    </header>
+
+    <main id="app" class="view"></main>
+
+    <nav class="tabbar" id="tabbar"></nav>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head"><b>كل الأقسام</b><button class="icon-btn" data-act="closeSheet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="sheet-grid" id="sheetGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-in" id="modalIn"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>window.__CONTENT__ = {"site": {"name": "منصة التمريض", "tag": "نسخة تجريبية", "owner": "محمد الشاذلي"}, "subjects": [{"id": "s-demo-1", "name": "النساء والتوليد", "icon": "🤰", "chapters": ["الشابتر الأول — تشريح الأعضاء التناسلية", "الشابتر الثاني — الدورة الشهرية"]}], "summaries": [{"id": "sm-demo-1", "title": "ملخص تجريبي — نفاس طبيعي", "subject": "النساء والتوليد", "body": "ده ملخص تجريبي بسيط عشان تشوف شكل القسم شغال. تكتب فيه أهم النقط، وتعريفات قصيرة، وأي حاجة عايز ترجع لها بسرعة قبل الامتحان.", "link": ""}], "questions": [{"id": "q-demo-1", "title": "بنك تجريبي — أسئلة قصيرة", "subject": "النساء والتوليد", "items": [{"q": "إفرازات النفاس البيضاء (Lochia alba) بتفضل لحد اليوم الكام؟", "options": ["اليوم العاشر", "اليوم الرابع", "اليوم الثالث", "اليوم الأول"], "answer": 0, "explain": "النفاس الأبيض بيفضل من حوالي اليوم العاشر لحد ما ينتهي، وممكن يمتد لأسابيع عند بعض الحالات."}]}], "flashcards": [{"id": "f-demo-1", "title": "بطاقات تجريبية", "cards": [{"front": "Lochia rubra", "back": "دم أحمر غامق، من الولادة لحد حوالي اليوم الرابع."}, {"front": "Lochia serosa", "back": "إفرازات وردية مائلة للأصفر، من اليوم الرابع للسابع تقريبًا."}]}], "podcast": [{"id": "p-demo-1", "title": "حلقة تجريبية — الشابتر الأول", "subject": "النساء والتوليد", "src": "data:audio/mpeg;base64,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ACblh/6/3IUHL0IXDIgYSimhWRgboV2aFcvCmFegzZykYaGimTExiAYB//MyxPAQiFndct/4YIbDgBa9nZ6U+vzuhfa7/d/U/i3/7YBwgwH/3+tTShDg0YWA5hYamBzoIIOYAQHtGRpxLhgJYRsBcUwhaMVKTEwMaP/zMMTvD+BZ7bzXtmCwoE1Cb+L79dTWq3s9uhFqf3f0eiuj9yr//+LFAwCMJA8xKHjHZMMkIsz7JDBMhEMzJ+e5MRiCXz0840JVBokJBP/zMMTwEHhZ6lzXtmCAioHCpfKx/9/7f7L/1O30pp8f2f7r6oABSxjX//rSEACARAxAXMuLTTUY5aTMGHCRDUfF8YxTkEeOHFMzWDAgiP/zMsTvEABd3ZLf9mAiBQWBJbpOU/Uyns+urRv54x/Z0/9+3R2VVYAAA+jTXAb3j/vio0h1QFAYkHSSdsJECn9anmZtwEB2ICaIAGMg4JD/8zDE8REIXdTU5/ZgUvovtsDPZu06c8x3+n+z/b0MvUbrr6qVgABOVXA/8P20hG8uYreXwNKjPRyMExB0zUqDOcw9EExPOZDWTMy4iMP/8zDE7Q/QXcwA5/ZghIwcFQCLvO7fi1foV6uxqv6dNff7v+G916qAAcob//6y9AYLCYQOgApADYZ//mBxB2BqpLuYYTMEhHH5ZozEZif/8zLE7hDIWdFy3/hgJjomAjQOF0uLX1dWZl8lvZX9Tf9Oj/p9XX11oAAAllcccAGv5/yF1lLS7RgRgAUmF2GA4N+aTH4ZiJB+mXmCIyX0//MwxOwP4FnePNe2YFeJ5MVeZ2yVSmy3YZq9XOsHf0+vu9//bWr//80vgABzCIcMTCcyQUTM6CNbQ0wb0P2MpWngjGzwhI6crzQI8EiS//MyxO0QiFnRlNf2YDIKMFA8wKBC4NPi/7rf9lHKXfrf6P/t9vdfAtl01mAHwq9S+Vbi7QYAyBgXjCSBLNkl2sSSgG6YlABwtKtfD1wZrf/zMMTsEFhhxXDf9mCbtf7uV7af+vud/o/5bSpsP//4pQDQUwIKLtmABxn6qdJtGDhhb5rhQLEYxKE5nTGsaZOZlooGLBcYhC5gwBFt5f/zMMTrD9hZ2l7XtGCu/9v+36f9ffX/yEltt7KsIA+pDEUiYGA1PBA8RKhCpmBxQUxTGyXqPi3Nw08RsjY8xEZoMKiUxyIR4UDweKAY5P/zMsTsEHhdtADn+GBKXbd+/K43bqUljdPbBcPggNDxcLAgZOCd4YuXMXE7hT//9VUB4AB8YkSFQ+mC+z9GFFJgiAbeSGuRZliYeMoZQqX/8zDE7A2YXdR+P7Qo8Z+JpEyCVRq1dpSoLkNjeCwjoXRUJ41MQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8zDE9hAwXagK3/hgVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8zLE9hVIkaAU37hgVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MwxOINQG2sWDb0KVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV", "dur": 3}], "daily": [{"id": "d-demo-1", "q": "أي العلامات دي مش من علامات الخطر بعد الولادة؟", "options": ["إفرازات كريهة الرائحة", "نزيف مهبلي غزير", "إسهال أو إمساك شديد", "ألم شديد في البطن"], "answer": 2, "explain": "ده سؤال تجريبي — تعدّله أو تحذفه من ملف المحتوى."}], "arena": [{"id": "a-demo-1", "name": "صاحبك التجريبي", "pts": 120, "status": "متاح للتحدي"}], "leaderboard": [{"id": "l-demo-1", "name": "محمد الشاذلي", "pts": 0, "me": true}], "plan": [{"id": "t-demo-1", "title": "مهمة تجريبية — راجع شابتر النفاس", "done": false}], "badges": [{"id": "b-demo-1", "title": "أول خطوة", "desc": "شارة تجريبية — تتفتح لما تحل أول بنك أسئلة.", "unlocked": false}], "results": [{"id": "r-demo-1", "title": "جلسة تجريبية", "score": "٠ / ١", "date": "—"}], "bebo": [{"id": "m-demo-1", "from": "bebo", "text": "أهلًا، أنا بيبو، المساعد. اسألني عن أي نقطة في المنهج، وده رد تجريبي لحد ما نربط الذكاء الاصطناعي."}]};</script>
+<script>
+/* منصة التمريض — نسخة تجريبية
+   المحتوى الأساسي في content.json، وأي إضافة من الواجهة بتتحفظ في المتصفح (localStorage)
+   لحد ما نربطها بقاعدة بيانات. كل حاجة هنا تجريبية. */
+
+const LS = {
+  added: 'pfx.added.v1',
+  progress: 'pfx.progress.v1',
+  plan: 'pfx.plan.v1',
+  profile: 'pfx.profile.v1',
+  pts: 'pfx.pts.v1',
+  theme: 'pfx.theme.v1',
+  bebo: 'pfx.bebo.v1'
+};
+
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let BASE = null;      // content.json
+let added = store.get(LS.added, {});
+const progress = store.get(LS.progress, { pod: {}, cards: {}, quiz: {} });
+const planDone = store.get(LS.plan, {});
+const profile = store.get(LS.profile, { name: 'محمد الشاذلي', year: 'السنة الرابعة' });
+let beboMsgs = store.get(LS.bebo, null);
+let points = store.get(LS.pts, 0);
+
+/* ---------------- helpers ---------------- */
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar = n => String(n).replace(/\d/g, d => AR[+d]);
+const mmss = s => { s = Math.max(0, Math.round(s || 0)); return ar(Math.floor(s / 60)) + ':' + ar(String(s % 60).padStart(2, '0')); };
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = p => p + '-' + Math.random().toString(36).slice(2, 7);
+const ICONS = {
+  home: '<path d="M3 10.6 12 3l9 7.6V21H3z"/><path d="M9.5 21v-6h5v6"/>',
+  book: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 0 5 22z"/><path d="M9 7.5h6M9 11h6"/>',
+  head: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="4.5" height="7" rx="2"/><rect x="17" y="14" width="4.5" height="7" rx="2"/>',
+  doc: '<path d="M6.5 3H14l4.5 4.5V21h-12z"/><path d="M14 3v5h4.5"/><path d="M9 13h6M9 16.5h6"/>',
+  cards: '<rect x="3" y="6" width="12" height="15" rx="2"/><path d="M7.5 3h9A2.5 2.5 0 0 1 19 5.5V17"/>',
+  layers: '<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13.5 12 18.5l9-5"/>',
+  flame: '<path d="M12 3c3.2 4 5.2 5.2 5.2 9a5.2 5.2 0 0 1-10.4 0c0-2 1-3.2 2.2-4.2 0 2 .8 3.2 2 3.2 1-2-.2-5 1-8z"/>',
+  swords: '<path d="M4 4l9 9M20 4l-9 9"/><path d="M4 4h3.5v3.5M20 4h-3.5v3.5"/><path d="M8.5 15.5 5 19M15.5 15.5 19 19"/>',
+  trophy: '<path d="M8 4h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 5H5v1.5A3.5 3.5 0 0 0 8 10M16 5h3v1.5A3.5 3.5 0 0 1 16 10"/><path d="M12 12.5V16M8.5 20h7M10 20l.5-4h3l.5 4"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  chart: '<path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/>',
+  medal: '<circle cx="12" cy="14.5" r="5"/><path d="M8.5 10 6 3h12l-2.5 7"/><path d="M10 14.5l1.5 1.5 2.5-2.5"/>',
+  bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v2M15 13v2M2 12v4M22 12v4"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
+  file: '<path d="M6.5 3H14l4.5 4.5V21h-12z"/><path d="M14 3v5h4.5"/>',
+  user: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/>',
+  play: '<path d="M8 5.2 19 12 8 18.8z"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  check: '<path d="M4.5 12.5 9.5 17.5 20 6.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  close: '<path d="M5 5l14 14M19 5 5 19"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.doc}</svg>`;
+function addPoints(n) { points = Math.max(0, points + n); store.set(LS.pts, points); paintPts(); }
+function paintPts() { const el = document.getElementById('ptsPill'); if (el) el.textContent = ar(points) + ' نقطة'; }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2600);
+}
+function items(sec) { return (BASE && BASE[sec] ? BASE[sec] : []).concat(added[sec] || []); }
+function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+/* ---------------- sections ---------------- */
+const SECTIONS = [
+  { id: 'home',        icon: 'home',   ar: 'الرئيسية',            sub: 'نظرة سريعة على يومك', tab: true },
+  { id: 'study',       icon: 'book',   ar: 'المذاكرة والتدريب',    sub: 'بنوك أسئلة وامتحانات', tab: true },
+  { id: 'podcast',     icon: 'head',   ar: 'البودكاست',            sub: 'كل شابتر متشرح صوت', tab: true },
+  { id: 'summaries',   icon: 'doc',    ar: 'الملخصات',             sub: 'ملخصات سريعة للمواد', tab: true },
+  { id: 'flashcards',  icon: 'cards',  ar: 'البطاقات',             sub: 'كروت مراجعة سريعة' },
+  { id: 'subjects',    icon: 'layers', ar: 'المواد والمواضيع',     sub: 'المواد والشباترات' },
+  { id: 'daily',       icon: 'flame',  ar: 'التحدي اليومي',        sub: 'سؤال واحد كل يوم' },
+  { id: 'arena',       icon: 'swords', ar: 'ساحة الأصدقاء',        sub: 'تحديات مع أصحابك' },
+  { id: 'leaderboard', icon: 'trophy', ar: 'المتصدرون',            sub: 'ترتيب النقاط' },
+  { id: 'plan',        icon: 'cal',    ar: 'خطتي',                 sub: 'مهامك الأسبوعية' },
+  { id: 'progress',    icon: 'chart',  ar: 'تقدمي',                sub: 'مذاكرة وسماع' },
+  { id: 'badges',      icon: 'medal',  ar: 'الشارات',              sub: 'اللي كسبته' },
+  { id: 'bebo',        icon: 'bot',    ar: 'بيبو',                 sub: 'مساعد المذاكرة' },
+  { id: 'saved',       icon: 'star',   ar: 'أسئلتي المحفوظة',      sub: 'كل اللي حفظته' },
+  { id: 'results',     icon: 'file',   ar: 'سجل النتائج',          sub: 'جلساتك السابقة' },
+  { id: 'profile',     icon: 'user',   ar: 'الملف الشخصي',         sub: 'اسمك وسنتك' },
+  { id: 'settings',    icon: 'gear',   ar: 'الإعدادات',            sub: 'الوضع والبيانات' }
+];
+const byId = id => SECTIONS.find(s => s.id === id) || SECTIONS[0];
+
+/* ---------------- nav ---------------- */
+function paintNav() {
+  const cur = route();
+  document.getElementById('sideNav').innerHTML = SECTIONS.map(s =>
+    `<a class="navlink ${s.id === cur ? 'on' : ''}" href="#/${s.id}">${ic(s.icon)}<span>${s.ar}</span></a>`).join('');
+  document.getElementById('tabbar').innerHTML = SECTIONS.filter(s => s.tab).map(s =>
+    `<a class="${s.id === cur ? 'on' : ''}" href="#/${s.id}">${ic(s.icon)}<span>${s.ar.split(' ')[0]}</span></a>`).join('')
+    + `<a data-act="openSheet">${ic('menu')}<span>المزيد</span></a>`;
+  document.getElementById('sheetGrid').innerHTML = SECTIONS.map(s =>
+    `<a href="#/${s.id}" data-act="closeSheet">${ic(s.icon)}<span>${s.ar}</span></a>`).join('');
+}
+
+function route() {
+  const h = (location.hash || '#/home').replace('#/', '').split('?')[0];
+  return byId(h).id;
+}
+
+/* ---------------- generic add form ---------------- */
+const FIELDS = {
+  summaries: [
+    { k: 'title', l: 'عنوان الملخص', ph: 'مثال: ملخص النفاس' },
+    { k: 'subject', l: 'المادة', ph: 'النساء والتوليد' },
+    { k: 'body', l: 'نص الملخص', t: 'ta', ph: 'اكتب أهم النقط…' },
+    { k: 'link', l: 'لينك ملف (اختياري)', ph: 'https://…' }
+  ],
+  questions: [
+    { k: 'title', l: 'اسم بنك الأسئلة', ph: 'مثال: بنك شابتر ١' },
+    { k: 'subject', l: 'المادة', ph: 'النساء والتوليد' },
+    { k: 'q', l: 'السؤال', ph: 'اكتب السؤال…' },
+    { k: 'options', l: 'الاختيارات (كل اختيار في سطر)', t: 'ta', ph: 'اختيار ١\nاختيار ٢\nاختيار ٣\nاختيار ٤' },
+    { k: 'answer', l: 'رقم الإجابة الصح (١ للأول)', ph: '1' }
+  ],
+  flashcards: [
+    { k: 'title', l: 'اسم المجموعة', ph: 'مثال: مصطلحات' },
+    { k: 'front', l: 'الوجه الأول', ph: 'Lochia rubra' },
+    { k: 'back', l: 'الوجه الثاني', t: 'ta', ph: 'الشرح…' }
+  ],
+  podcast: [
+    { k: 'title', l: 'عنوان الحلقة', ph: 'مثال: الشابتر الأول' },
+    { k: 'subject', l: 'المادة', ph: 'النساء والتوليد' },
+    { k: 'src', l: 'لينك ملف الصوت (mp3)', ph: 'sample.mp3 أو رابط مباشر' },
+    { k: 'dur', l: 'المدة بالثواني (اختياري)', ph: '724' }
+  ],
+  subjects: [
+    { k: 'name', l: 'اسم المادة', ph: 'مثال: الباطنة' },
+    { k: 'icon', l: 'إيموجي', ph: '🩺' },
+    { k: 'chapters', l: 'الشباترات (كل واحد في سطر)', t: 'ta', ph: 'الشابتر الأول\nالشابتر الثاني' }
+  ],
+  daily: [
+    { k: 'q', l: 'السؤال', ph: 'اكتب السؤال…' },
+    { k: 'options', l: 'الاختيارات (كل اختيار في سطر)', t: 'ta', ph: 'أ\nب\nج\nد' },
+    { k: 'answer', l: 'رقم الإجابة الصح (١ للأول)', ph: '1' }
+  ],
+  arena: [{ k: 'name', l: 'اسم الصاحب', ph: 'اسم' }, { k: 'pts', l: 'نقاطه', ph: '0' }],
+  leaderboard: [{ k: 'name', l: 'الاسم', ph: 'اسم' }, { k: 'pts', l: 'النقاط', ph: '0' }],
+  plan: [{ k: 'title', l: 'المهمة', ph: 'مثال: راجع شابتر النفاس' }],
+  badges: [{ k: 'title', l: 'اسم الشارة', ph: 'أول خطوة' }, { k: 'desc', l: 'الوصف', t: 'ta', ph: 'بتتفتح لما…' }],
+  results: [{ k: 'title', l: 'اسم الجلسة', ph: 'جلسة تدريب' }, { k: 'score', l: 'النتيجة', ph: '٨ / ١٠' }],
+  saved: [{ k: 'q', l: 'السؤال', t: 'ta', ph: 'السؤال اللي عايز تحفظه' }, { k: 'note', l: 'ملاحظة (اختياري)', ph: '' }]
+};
+
+function openAdd(sec) {
+  const fields = FIELDS[sec];
+  if (!fields) { toast('القسم ده بيتعدل من ملف المحتوى'); return; }
+  const box = document.getElementById('modalIn');
+  box.innerHTML = `
+    <h3>إضافة عنصر — ${esc(byId(sec).ar)}</h3>
+    <p class="hint">العنصر بيتحفظ على جهازك فورًا ويظهر في القسم. للحفظ الدائم على الموقع انسخه في <code>content.json</code>.</p>
+    <form id="addForm">
+      ${fields.map(f => `<div class="field"><label>${esc(f.l)}</label>${f.t === 'ta'
+        ? `<textarea name="${f.k}" placeholder="${esc(f.ph || '')}"></textarea>`
+        : `<input name="${f.k}" placeholder="${esc(f.ph || '')}" ${f.k === 'dur' || f.k === 'answer' || f.k === 'pts' ? 'inputmode="numeric"' : ''} />`}</div>`).join('')}
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="btn gold">إضافة</button>
+      </div>
+    </form>`;
+  document.getElementById('modal').hidden = false;
+  box.querySelector('input,textarea').focus();
+  box.querySelector('#addForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const obj = { id: uid(sec) };
+    fields.forEach(f => {
+      let v = (fd.get(f.k) || '').toString().trim();
+      if (f.k === 'options') v = v.split('\n').map(s => s.trim()).filter(Boolean);
+      if (f.k === 'chapters') v = v.split('\n').map(s => s.trim()).filter(Boolean);
+      if (f.k === 'answer') v = Math.max(0, (parseInt(v, 10) || 1) - 1);
+      if (f.k === 'pts' || f.k === 'dur') v = parseInt(v, 10) || 0;
+      obj[f.k] = v;
+    });
+    if (sec === 'questions') { obj.items = [{ q: obj.q, options: obj.options, answer: obj.answer, explain: '' }]; delete obj.q; delete obj.options; delete obj.answer; }
+    if (sec === 'flashcards') { obj.cards = [{ front: obj.front, back: obj.back }]; delete obj.front; delete obj.back; }
+    added[sec] = (added[sec] || []).concat([obj]);
+    store.set(LS.added, added);
+    closeModal(); render(); toast('اتضاف ✓');
+  };
+}
+function closeModal() { document.getElementById('modal').hidden = true; }
+
+/* ---------------- renderers ---------------- */
+const R = {};
+
+R.home = () => {
+  const eps = items('podcast').length, bks = items('questions').length, sums = items('summaries').length;
+  return `
+  <div class="hero">
+    <h2>أهلًا ${esc(profile.name)}</h2>
+    <p>دي نسخة تجريبية من المنصة: كل الأقسام موجودة وشغالة، وكل قسم فيه عنصر تجريبي واحد عشان تشوف شكله. تقدر تضيف عنصر جديد من أي قسم، وتعدّل المحتوى الأساسي من ملف <code>content.json</code>.</p>
+    <div class="row">
+      <a class="btn gold" href="#/podcast">افتح البودكاست</a>
+      <a class="btn" href="#/study">ابدأ مذاكرة</a>
+      <a class="btn ghost" href="#/settings">طريقة إضافة المحتوى</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>${ar(eps)}</b><span>حلقات</span></div>
+    <div class="stat"><b>${ar(sums)}</b><span>ملخصات</span></div>
+    <div class="stat"><b>${ar(bks)}</b><span>بنوك أسئلة</span></div>
+    <div class="stat"><b>${ar(points)}</b><span>نقطتك</span></div>
+  </div>
+  <div class="card">
+    <h2>أقسام المنصة</h2>
+    <p class="sub">${ar(SECTIONS.length)} قسم — كلهم شغالين</p>
+    <div class="sheet-grid">${SECTIONS.filter(s => s.id !== 'home').map(s =>
+      `<a href="#/${s.id}">${ic(s.icon)}<span>${s.ar}</span></a>`).join('')}</div>
+  </div>`;
+};
+
+R.subjects = () => {
+  const list = items('subjects');
+  return card('المواد والمواضيع', 'المواد اللي بتذاكرها وشباتراتها', 'subjects',
+    list.length ? `<ul class="list">${list.map(s => `
+      <li class="item"><span class="ico">${ic('book')}</span>
+        <span class="txt"><b>${esc(s.name)}</b><small>${ar((s.chapters || []).length)} شابتر</small></span>
+      </li>`).join('')}</ul>` : emptyBox('لسه مفيش مواد'));
+};
+
+R.summaries = () => {
+  const list = items('summaries');
+  return card('الملخصات', 'ملخصات سريعة — دوس على أي ملخص يفتح', 'summaries',
+    list.length ? `<ul class="list">${list.map(s => `
+      <li class="item" data-act="openSummary" data-id="${esc(s.id)}" role="button" tabindex="0">
+        <span class="ico">${ic('doc')}</span>
+        <span class="txt"><b>${esc(s.title)}</b><small>${esc(s.subject || 'بدون مادة')}</small></span>
+        <span class="tag">افتح</span>
+      </li>`).join('')}</ul>` : emptyBox('لسه مفيش ملخصات'));
+};
+
+R.study = () => {
+  const list = items('questions');
+  return card('المذاكرة والتدريب', 'بنوك أسئلة — كل بنك فيه أسئلة اختيار من متعدد', 'questions',
+    list.length ? list.map(b => `
+      <div class="card" style="margin-bottom:10px">
+        <div class="section-head"><h2>${esc(b.title)}</h2><span class="tag">${esc(b.subject || '')}</span></div>
+        ${(b.items || []).map((q, qi) => questionBlock(b.id, qi, q)).join('')}
+      </div>`).join('') : emptyBox('لسه مفيش بنوك أسئلة'));
+};
+
+function questionBlock(bid, qi, q) {
+  const key = bid + ':' + qi;
+  const picked = progress.quiz[key];
+  return `<div class="qblock">
+    <p style="font-size:13.5px;line-height:1.8;margin:0 0 10px">${esc(q.q)}</p>
+    ${(q.options || []).map((o, i) => {
+      let cls = 'qopt';
+      if (picked != null) { if (i === q.answer) cls += ' ok'; else if (i === picked) cls += ' no'; }
+      return `<button class="${cls}" data-act="answer" data-key="${esc(key)}" data-i="${i}" data-a="${q.answer}">${esc(o)}</button>`;
+    }).join('')}
+    ${picked != null ? `<div class="demo-note">✓ الإجابة الصح: ${esc((q.options || [])[q.answer] || '')}${q.explain ? ' — ' + esc(q.explain) : ''}</div>` : ''}
+  </div>`;
+}
+
+R.flashcards = () => {
+  const decks = items('flashcards');
+  return card('البطاقات', 'دوس على الكارت يقلب', 'flashcards',
+    decks.length ? decks.map((d, di) => `
+      <div class="card" style="margin-bottom:10px">
+        <div class="section-head"><h2>${esc(d.title)}</h2><span class="tag">${ar((d.cards || []).length)} كارت</span></div>
+        <div class="list">${(d.cards || []).map((c, ci) => `
+          <div class="flip" data-act="flip" data-k="${esc(d.id)}:${ci}">
+            <div class="flip-in">
+              <div class="face">${esc(c.front)}</div>
+              <div class="face back">${esc(c.back)}</div>
+            </div>
+          </div>`).join('')}</div>
+      </div>`).join('') : emptyBox('لسه مفيش بطاقات'));
+};
+
+R.podcast = () => {
+  const list = items('podcast');
+  const subs = [...new Set(list.map(e => e.subject || 'عام'))];
+  const cur = sessionStorage.getItem('pfx.podsub') || subs[0];
+  const shown = list.filter(e => (e.subject || 'عام') === cur);
+  return `
+  <div class="card">
+    <h2>البودكاست</h2>
+    <p class="sub">كل شابتر متشرح صوت — اختار المادة وسمّع</p>
+    <div class="row" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
+      ${subs.map(s => `<button class="btn ${s === cur ? 'gold' : ''}" data-act="podsub" data-s="${esc(s)}">${esc(s)}</button>`).join('')}
+    </div>
+    ${shown.length ? `<ul class="list">${shown.map(e => {
+      const p = progress.pod[e.id] || {};
+      return `<li class="item">
+        <button class="play-btn" data-act="podplay" data-id="${esc(e.id)}" aria-label="تشغيل">${ic('play')}</button>
+        <span class="txt"><b>${esc(e.title)}</b><small>${p.done ? '✓ اتسمع' : p.pos ? 'كمّل من ' + mmss(p.pos) : 'لسه مسمعتوش'}</small></span>
+        <span class="tag">${e.dur ? mmss(e.dur) : '—'}</span>
+      </li>`;
+    }).join('')}</ul>` : emptyBox('لسه مفيش حلقات في المادة دي')}
+    <div class="hr"></div>
+    <div class="player">
+      <div class="bar">
+        <button class="play-btn" id="bigPlay" data-act="podtoggle">${ic('play')}</button>
+        <input class="seek" id="seek" type="range" min="0" max="1000" value="0" />
+        <span class="time" id="tnow">٠:٠٠</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted)" id="nowPlaying">مفيش حاجة شغالة</div>
+    </div>
+    <div class="demo-note">أي إضافة من هنا بتظهر فورًا على جهازك وتتحفظ في المتصفح.</div>
+  </div>
+  ${card('إدارة الحلقات', 'ضيف حلقة جديدة بالصوت بتاعها', 'podcast',
+    `<p style="font-size:12.5px;line-height:1.9;color:var(--muted);margin:0">كل حلقة عبارة عن عنوان + مادة + ملف mp3. الملفات نفسها بتترفع مع الموقع، وأسماؤها بتتكتب في <code>content.json</code>.</p>`)}`;
+};
+
+R.daily = () => {
+  const list = items('daily');
+  if (!list.length) return card('التحدي اليومي', '', 'daily', emptyBox('لسه مفيش تحدي'));
+  const q = list[0];
+  return card('التحدي اليومي', 'سؤال واحد كل يوم — جاوب وخذ نقاط', 'daily', questionBlock('daily', 0, q));
+};
+
+R.arena = () => card('ساحة الأصدقاء', 'تحديات مع أصحابك', 'arena',
+  items('arena').length ? `<ul class="list">${items('arena').map(a => `
+    <li class="item"><span class="ico">${ic('swords')}</span>
+      <span class="txt"><b>${esc(a.name)}</b><small>${ar(a.pts || 0)} نقطة</small></span>
+      <span class="tag w">${esc(a.status || 'متاح')}</span></li>`).join('')}</ul>` : emptyBox('لسه مفيش أصحاب'));
+
+R.leaderboard = () => {
+  const list = items('leaderboard').slice().sort((a, b) => (b.pts || 0) - (a.pts || 0));
+  return card('المتصدرون', 'ترتيب النقاط', 'leaderboard',
+    list.length ? `<ul class="list">${list.map((l, i) => `
+      <li class="item"><span class="ico">${ic('trophy')}</span><span class="tag">${ar(i + 1)}</span>
+        <span class="txt"><b>${esc(l.name)}${l.me ? ' (أنت)' : ''}</b><small>${ar(l.pts || 0)} نقطة</small></span></li>`).join('')}</ul>`
+      : emptyBox('لسه مفيش لاعبين'));
+};
+
+R.plan = () => {
+  const list = items('plan');
+  return card('خطتي', 'علّم على اللي خلصته', 'plan',
+    list.length ? `<ul class="list">${list.map(t => `
+      <li class="item"><button class="play-btn" style="width:34px;height:34px;flex:0 0 34px;font-size:13px"
+        data-act="plantoggle" data-id="${esc(t.id)}">${planDone[t.id] ? ic('check') : ''}</button>
+        <span class="txt"><b style="${planDone[t.id] ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(t.title)}</b>
+        <small>${planDone[t.id] ? 'خلصت' : 'لسه'}</small></span></li>`).join('')}</ul>` : emptyBox('لسه مفيش مهام'));
+};
+
+R.progress = () => {
+  const pods = items('podcast');
+  const heard = pods.filter(e => (progress.pod[e.id] || {}).done).length;
+  const cards = Object.keys(progress.cards || {}).length;
+  const answered = Object.keys(progress.quiz || {}).length;
+  const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+  const bar = (label, a, b) => `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px">
+        <span>${label}</span><span>${ar(a)} / ${ar(b)}</span></div>
+      <div style="height:9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden">
+        <div style="height:100%;width:${pct(a, b)}%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></div></div>
+    </div>`;
+  return `<div class="card"><h2>تقدمي</h2><p class="sub">محسوب من اللي عملته في النسخة دي</p>
+    ${bar('حلقات سمعتها', heard, pods.length)}
+    ${bar('بطاقات اتقلبت', cards, items('flashcards').reduce((n, d) => n + (d.cards || []).length, 0))}
+    ${bar('أسئلة جاوبتها', answered, items('questions').reduce((n, b) => n + (b.items || []).length, 0))}
+    <div class="demo-note">النقاط والتقدم محفوظين على جهازك. لما نربط قاعدة بيانات هيتزامنوا بين الأجهزة.</div></div>`;
+};
+
+R.badges = () => card('الشارات', 'الشارات اللي كسبتها', 'badges',
+  items('badges').length ? `<div class="sheet-grid">${items('badges').map(b => `
+    <a style="opacity:${b.unlocked ? 1 : .55}">${ic('medal')}<span>${esc(b.title)}</span></a>`).join('')}</div>`
+    : emptyBox('لسه مفيش شارات'));
+
+R.bebo = () => {
+  const msgs = beboMsgs || [];
+  return `<div class="card">
+    <h2>بيبو</h2><p class="sub">مساعد المذاكرة — ردود تجريبية</p>
+    <div id="beboBox" style="display:flex;flex-direction:column;gap:8px;min-height:120px;margin-bottom:12px">
+      ${msgs.length ? msgs.map(m => `<div style="align-self:${m.from === 'me' ? 'flex-start' : 'flex-end'};
+        background:${m.from === 'me' ? 'var(--card2)' : 'var(--gold-soft)'};border:1px solid var(--line);
+        padding:9px 12px;border-radius:14px;max-width:85%;font-size:13px;line-height:1.7">${esc(m.text)}</div>`).join('')
+        : '<div class="empty">ابعت أول سؤال</div>'}
+    </div>
+    <form id="beboForm" style="display:flex;gap:8px">
+      <input name="t" placeholder="اكتب سؤالك…" style="flex:1;padding:11px 13px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-family:inherit" />
+      <button class="btn gold" type="submit">ابعت</button>
+    </form>
+    <div class="demo-note">ده شكل المحادثة بس. الذكاء الاصطناعي الحقيقي بيتوصل بعدين.</div>
+  </div>`;
+};
+
+R.saved = () => card('أسئلتي المحفوظة', 'كل سؤال حفظته', 'saved',
+  items('saved').length ? `<ul class="list">${items('saved').map(s => `
+    <li class="item"><span class="ico">${ic('star')}</span><span class="txt"><b>${esc(s.q)}</b><small>${esc(s.note || '')}</small></span></li>`).join('')}</ul>`
+    : emptyBox('لسه محفظتش حاجة'));
+
+R.results = () => card('سجل النتائج', 'جلساتك السابقة', 'results',
+  items('results').length ? `<ul class="list">${items('results').map(r => `
+    <li class="item"><span class="ico">${ic('file')}</span><span class="txt"><b>${esc(r.title)}</b>
+      <small>${esc(r.date || '—')}</small></span><span class="tag g">${esc(r.score || '')}</span></li>`).join('')}</ul>`
+    : emptyBox('لسه مفيش جلسات'));
+
+R.profile = () => `
+  <div class="card">
+    <h2>الملف الشخصي</h2><p class="sub">اسمك وسنتك — بيتحفظوا على جهازك</p>
+    <form id="profForm">
+      <div class="field"><label>الاسم</label><input name="name" value="${esc(profile.name)}" /></div>
+      <div class="field"><label>السنة الدراسية</label>
+        <select name="year">${['السنة الأولى','السنة الثانية','السنة الثالثة','السنة الرابعة','السنة الخامسة'].map(y =>
+          `<option ${y === profile.year ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
+      <div class="modal-actions"><button class="btn gold" type="submit">حفظ</button></div>
+    </form>
+  </div>`;
+
+R.settings = () => `
+  <div class="card">
+    <h2>طريقة إضافة المحتوى</h2>
+    <p class="sub">المحتوى في ملف واحد منفصل عن التصميم</p>
+    <p style="font-size:13px;line-height:1.9;color:var(--muted);margin:0 0 10px">
+      كل حلقات البودكاست، الملخصات، بنوك الأسئلة، البطاقات… في ملف <code>content.json</code>.
+      تضيف عنصر جوه القسم بتاعه وترفع الملف تاني، ويظهر على الموقع لكل الناس.
+      وأي إضافة من الواجهة بتتحفظ على جهازك بس (للتجربة).
+    </p>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" data-act="exportAdded">نسخ إضافاتي كـ JSON</button>
+      <button class="btn ghost" data-act="resetLocal">مسح بياناتي التجريبية</button>
+    </div>
+    <div class="demo-note">لما نربط Supabase، الإضافة من الواجهة هتتحفظ في قاعدة البيانات بدل ملف الـ JSON — من غير ما نغيّر الواجهة.</div>
+  </div>
+  <div class="card">
+    <h2>الوضع</h2>
+    <div class="row" style="display:flex;gap:8px"><button class="btn" data-act="theme">تبديل الوضع الليلي/النهاري</button></div>
+  </div>`;
+
+/* ---------------- small builders ---------------- */
+function card(title, sub, sec, body) {
+  return `<div class="card">
+    <div class="section-head"><div><h2>${esc(title)}</h2>${sub ? `<p class="sub" style="margin:2px 0 0">${esc(sub)}</p>` : ''}</div>
+      ${FIELDS[sec] ? `<button class="add-btn" data-act="add" data-sec="${sec}">${ic('plus')} إضافة</button>` : ''}</div>
+    ${body || ''}</div>`;
+}
+const emptyBox = t => `<div class="empty">${esc(t)}</div>`;
+
+/* ---------------- audio player ---------------- */
+let audioEl = null, curEp = null;
+function ensureAudio() {
+  if (!audioEl) {
+    audioEl = new Audio();
+    audioEl.preload = 'auto';
+    audioEl.addEventListener('timeupdate', () => {
+      const s = document.getElementById('seek');
+      if (s && audioEl.duration) { s.value = Math.round(1000 * audioEl.currentTime / audioEl.duration); }
+      const t = document.getElementById('tnow'); if (t) t.textContent = mmss(audioEl.currentTime);
+      savePodPos();
+    });
+    audioEl.addEventListener('ended', () => {
+      if (curEp) { progress.pod[curEp.id] = { pos: 0, dur: Math.round(audioEl.duration || 0), done: true }; store.set(LS.progress, progress); }
+      paintPlay(); render();
+    });
+    audioEl.addEventListener('play', paintPlay);
+    audioEl.addEventListener('pause', paintPlay);
+  }
+  return audioEl;
+}
+function savePodPos() {
+  if (!curEp) return;
+  progress.pod[curEp.id] = { pos: Math.floor(audioEl.currentTime || 0), dur: Math.round(audioEl.duration || 0), done: !!(audioEl.duration && audioEl.currentTime > .92 * audioEl.duration) };
+  store.set(LS.progress, progress);
+}
+function paintPlay() {
+  const b = document.getElementById('bigPlay');
+  if (b) b.innerHTML = audioEl && !audioEl.paused ? ic('pause') : ic('play');
+}
+function playEpisode(id) {
+  const ep = items('podcast').find(e => e.id === id);
+  if (!ep) return;
+  const a = ensureAudio();
+  if (curEp && curEp.id === ep.id) { a.paused ? a.play() : a.pause(); return; }
+  curEp = ep;
+  a.src = ep.src;
+  const np = document.getElementById('nowPlaying'); if (np) np.textContent = 'شغال: ' + ep.title;
+  a.play().then(() => {
+    const p = progress.pod[ep.id];
+    if (p && p.pos && !p.done) { try { a.currentTime = p.pos; } catch (e) {} }
+    paintPlay();
+    if (ep.dur) addPoints(1);
+  }).catch(() => toast('مش قادر يشغل الصوت — اتأكد من لينك الملف'));
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  const act = el && el.dataset.act;
+  if (act === 'theme') { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = t; store.set(LS.theme, t); }
+  else if (act === 'openSheet') document.getElementById('sheet').hidden = false;
+  else if (act === 'closeSheet') document.getElementById('sheet').hidden = true;
+  else if (act === 'closeModal') closeModal();
+  else if (act === 'add') openAdd(el.dataset.sec);
+  else if (act === 'answer') {
+    const k = el.dataset.key, i = +el.dataset.i, a = +el.dataset.a;
+    if (progress.quiz[k] != null) return;
+    progress.quiz[k] = i; store.set(LS.progress, progress);
+    if (i === a) addPoints(2); render();
+  }
+  else if (act === 'flip') {
+    el.classList.toggle('on');
+    const k = el.dataset.k;
+    if (!progress.cards[k]) { progress.cards[k] = 1; store.set(LS.progress, progress); addPoints(1); }
+  }
+  else if (act === 'plantoggle') {
+    const id = el.dataset.id; planDone[id] = !planDone[id]; store.set(LS.plan, planDone); render();
+  }
+  else if (act === 'podsub') { sessionStorage.setItem('pfx.podsub', el.dataset.s); render(); }
+  else if (act === 'podplay') playEpisode(el.dataset.id);
+  else if (act === 'podtoggle') {
+    if (!curEp) { const first = items('podcast')[0]; if (first) playEpisode(first.id); return; }
+    audioEl.paused ? audioEl.play() : audioEl.pause();
+  }
+  else if (act === 'openSummary') {
+    const s = items('summaries').find(x => x.id === el.dataset.id);
+    if (!s) return;
+    document.getElementById('modalIn').innerHTML = `
+      <h3>${esc(s.title)}</h3><p class="hint">${esc(s.subject || '')}</p>
+      <p style="font-size:13.5px;line-height:1.9;white-space:pre-wrap">${esc(s.body)}</p>
+      ${s.link ? `<p><a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">افتح الملف</a></p>` : ''}
+      <div class="modal-actions"><button class="btn gold" data-act="closeModal">تمام</button></div>`;
+    document.getElementById('modal').hidden = false;
+  }
+  else if (act === 'exportAdded') {
+    const txt = JSON.stringify(added, null, 2);
+    navigator.clipboard.writeText(txt).then(() => toast('اتنسخ — الزقه في content.json'))
+      .catch(() => toast('مش قادر ينسخ'));
+  }
+  else if (act === 'resetLocal') {
+    [LS.added, LS.progress, LS.plan, LS.bebo, LS.pts].forEach(k => localStorage.removeItem(k));
+    toast('اتمسح — أعد تحميل الصفحة'); setTimeout(() => location.reload(), 900);
+  }
+});
+
+document.addEventListener('submit', e => {
+  if (e.target.id === 'profForm') {
+    e.preventDefault();
+    profile.name = e.target.name.value.trim() || profile.name;
+    profile.year = e.target.year.value;
+    store.set(LS.profile, profile); render(); toast('اتحفظ ✓');
+  }
+  if (e.target.id === 'beboForm') {
+    e.preventDefault();
+    const v = e.target.t.value.trim(); if (!v) return;
+    beboMsgs = (beboMsgs || []).concat([{ from: 'me', text: v }, { from: 'bebo', text: 'وصلني سؤالك: «' + v.slice(0, 60) + '». ده رد تجريبي — الذكاء الاصطناعي هيتوصل بعدين.' }]);
+    store.set(LS.bebo, beboMsgs); render();
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'seek' && audioEl && audioEl.duration) {
+    audioEl.currentTime = e.target.value / 1000 * audioEl.duration;
+  }
+});
+
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('side').classList.toggle('open');
+});
+
+/* ---------------- render ---------------- */
+function render() {
+  const id = route();
+  const sec = byId(id);
+  document.getElementById('pageTitle').textContent = sec.ar;
+  document.getElementById('pageSub').textContent = sec.sub;
+  document.title = sec.ar + ' — ' + (BASE ? BASE.site.name : 'منصة التمريض');
+  const app = document.getElementById('app');
+  app.innerHTML = (R[id] || (() => emptyBox('قسم تحت الإنشاء')))();
+  paintNav(); paintPts(); paintPlay();
+  if (id === 'bebo') { const b = document.getElementById('beboBox'); if (b) b.scrollIntoView({ block: 'end' }); }
+  window.scrollTo({ top: 0 });
+}
+
+function boot() {
+  const t = store.get(LS.theme, 'dark');
+  document.documentElement.dataset.theme = t;
+  fetch('content.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('content.json')))
+    .then(json => { BASE = json; if (!beboMsgs) { beboMsgs = (json.bebo || []).slice(); store.set(LS.bebo, beboMsgs); } })
+    .catch(() => { BASE = { site: { name: 'منصة التمريض' } }; })
+    .then(() => {
+      if (BASE.site) {
+        document.getElementById('brandName').textContent = BASE.site.name || 'منصة التمريض';
+        document.getElementById('brandTag').textContent = BASE.site.tag || '';
+      }
+      if (!beboMsgs) beboMsgs = [];
+      render();
+    });
+}
+
+window.addEventListener('hashchange', render);
+boot();
+
+</script>
+</body>
+</html>
