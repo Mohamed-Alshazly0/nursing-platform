@@ -561,26 +561,43 @@ return `<h1 class="sec" style="margin-top:0">بودكاست</h1><p class="sub" s
 <button class="plskip" data-skip="-10">−١٠</button><button class="plskip" data-skip="10">+١٠</button></div>
 <audio id="au" preload="none" style="display:none"></audio>
 <div class="sub" id="nowp" style="color:var(--muted);margin-top:8px">مفيش حاجة شغالة</div></div>`};
-R.study=()=>{const ui=ST.ui||{};const n=ui.n||5,mode=ui.mode||'review',tp=ui.tp||[],ty=ui.ty||[];
+R.study=()=>{const ui=ST.ui||{};const n=Math.min(ui.n||5,Math.max(1,(D.study[0]&&D.study[0].items?D.study[0].items.length:1))),mode=ui.mode||'review',tp=ui.tp||[],ty=ui.ty||[];
 const types=['اختيار من متعدد','صح أو خطأ','تكميل'];const q=D.study[0]||{title:'',sub:'',items:[]};
 return `<h1 class="sec" style="margin-top:0">المذاكرة والتدريب</h1><p class="sub" style="color:var(--muted)">جهّز جلسة المذاكرة</p>
 <div class="grid g21 mt2"><div class="card"><h3>المواضيع</h3><div class="grid g2 mt tpv tpv4">${D.subjects.map(x=>`<button class="check${tp.indexOf(x.name)>=0?' on':''}" data-act="tp" data-k="${esc(x.name)}"><i>✓</i><span>${x.icon?x.icon+" ":""}${esc(x.name)}</span></button>`).join('')}</div>
 <h3 style="margin-top:18px">نوع الأسئلة</h3><div class="row wrap mt">${types.map(t=>`<button class="chip${ty.indexOf(t)>=0?' on':''}" data-act="ty" data-k="${t}">${t}</button>`).join('')}</div>
-<h3 style="margin-top:18px">عدد الأسئلة · <span id="nv">${ad(n)}</span></h3><input type="range" id="nr" min="5" max="20" value="${n}" style="margin-top:10px"></div>
+<h3 style="margin-top:18px">عدد الأسئلة · <span id="nv">${ad(n)}</span></h3><input type="range" id="nr" min="1" max="${Math.max(1,q.items.length)}" value="${n}" style="margin-top:10px"></div>
 <div class="card"><h3>الوضع</h3><div class="seg mt"><button class="${mode==='review'?'on':''}" data-act="md" data-k="review">مراجعة</button><button class="${mode==='exam'?'on':''}" data-act="md" data-k="exam">امتحان</button></div>
 <div class="note mt">${mode==='review'?'مراجعة: تلميحات وتصحيح فوري، والأخطاء بتتكرر.':'امتحان: بوقت ومن غير تلميحات، والنتيجة في الآخر.'}</div>
 <div class="li" style="margin-top:14px"><div class="t"><b>ملخص الجلسة</b><span>${ad(q.items.length)} سؤال متاح</span></div></div>
-<div class="li"><div class="t"><b>${ad(n)} سؤال</b><span>≈ ${ad(Math.max(1,Math.round(n*0.6)))} دقيقة</span></div></div>
+<div class="li"><div class="t"><b>هتذاكر ${ad(n)}</b><span>≈ ${ad(Math.max(1,Math.round(n*0.6)))} دقيقة</span></div></div>
 <button class="btn big block mt2" data-act="go">▶ ابدأ الجلسة</button></div></div>
 <h2 class="sec">سؤال تجريبي</h2><div class="card" id="sampleq"><p class="sub" style="color:var(--muted)">${esc(q.title)} · ${esc(q.sub)}</p>
 ${(q.items||[]).map((it,i)=>`<p style="font-size:14.5px;line-height:1.8;margin:0 0 12px">${esc(it.q)}</p>${it.o.map((o,j)=>{const k=q.id+i,sel=ST.ans[k];let c='qopt';if(sel!=null){if(j===it.a)c+=' ok';else if(j===sel)c+=' bad'}return `<button class="${c}" data-ans="${k}" data-i="${j}" data-a="${it.a}">${esc(o)}</button>`}).join('')}`).join('')}</div>`;};
 R.subjects=()=>`<h1 class="sec" style="margin-top:0">المواد</h1><div class="grid g2">${D.subjects.map(s=>`<div class="card"><b>${esc(s.name)}</b><p class="sub" style="color:var(--muted);margin-top:6px">${s.ch.length} شابتر</p></div>`).join('')}</div>`;
-R.cards=()=>{const d=D.cards[0];return `<h1 class="sec" style="margin-top:0">البطاقات</h1><p class="sub" style="color:var(--muted)">دوس على الكارت يقلب</p><div class="card">${d.items.map((c,i)=>`<div class="flip" data-flip="${d.id+i}"><div class="in"><div class="f">${esc(c.f)}</div><div class="f b">${esc(c.b)}</div></div></div>`).join('')}</div>`};
+R.cards=()=>{const d=D.cards[0]||{title:'',items:[]};const items=d.items||[];const k=Math.min(ST.cf||0,Math.max(0,items.length-1));const c=items[k]||{f:'',b:''};const flipped=!!ST.flip;
+return `<h1 class="sec" style="margin-top:0">البطاقات</h1><p class="sub" style="color:var(--muted)">دوس على الكارت يقلب</p>
+<div class="row sb wrap" style="margin-bottom:10px"><span class="badge">${ad(k+1)} / ${ad(items.length)}</span><span class="chip">${esc(d.title)}</span></div>
+<button class="card${flipped?' on':''}" data-flipc="1" style="width:100%;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:24px;text-align:center">
+<b style="font-size:18px;line-height:1.7">${esc(flipped?c.b:c.f)}</b><span class="sub" style="color:var(--muted);font-size:13px">${flipped?'اضغط للرجوع للسؤال':'اضغط للإجابة'}</span></button>
+<div class="row wrap" style="margin-top:14px;gap:10px"><button class="btn" data-cf="-1">‹ السابق</button><button class="btn" data-cf="1">التالي ›</button><button class="btn ghost" data-act="known">✓ عرفتها +١</button></div>`;};
 R.daily=()=>{const q=D.daily[0];return `<h1 class="sec" style="margin-top:0">التحدي اليومي</h1><div class="card"><p style="font-size:14.5px;line-height:1.8;margin:0 0 12px">${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="qopt" data-ans="daily" data-i="${j}" data-a="${q.a}">${esc(o)}</button>`).join('')}</div>`};
-R.arena=()=>`<h1 class="sec" style="margin-top:0">الأصدقاء</h1><div class="card">${D.arena.map(a=>`<div class="pod"><span class="pl" style="background:var(--surface-3)">⚔</span><span style="flex:1"><b>${esc(a.name)}</b><span class="sub" style="color:var(--muted);display:block">${a.pts} نقطة</span></span><span class="tag">تحدي</span></div>`).join('')}</div>`;
+R.arena=()=>`<h1 class="sec" style="margin-top:0">ساحة الأصدقاء</h1><p class="sub" style="color:var(--muted)">اعمل روم أو ادخل بكود وتنافسوا على نفس الأسئلة</p>
+<div class="card"><h3>روم جديد</h3><div class="note">اللعب المباشر بيفتح لما نوصّل المزامنة. دلوقتي تقدر تجهّز الروم وتشوف شكل التحدي.</div>
+<div class="row wrap mt"><input class="inp" id="roomcode" placeholder="كود الروم" style="flex:1;min-width:140px"><button class="btn" data-act="join">دخول</button><button class="btn ghost" data-act="newroom">اعمل روم</button></div></div>
+<h2 class="sec">التحديات</h2><div class="card">${D.arena.map(a=>`<div class="li"><div class="t"><b>${esc(a.name)}</b><span>${ad(a.pts)} نقطة</span></div><button class="btn sm" data-act="challenge">تحدّاه</button></div>`).join('')}</div>`;
 R.board=()=>`<h1 class="sec" style="margin-top:0">المتصدرون</h1><div class="card">${D.board.map((b,i)=>`<div class="pod"><span class="pl" style="background:${i===0?'var(--gold)':'var(--surface-3)'};color:${i===0?'#20180a':'#fff'}">${i+1}</span><span style="flex:1"><b>${esc(b.name)}</b></span><span class="tag">${b.pts}</span></div>`).join('')}</div>`;
-R.plan=()=>`<h1 class="sec" style="margin-top:0">خطتي</h1><div class="card">${D.plan.map(t=>`<div class="pod"><button class="tick ${ST.plan[t.id]?'on':''}" data-plan="${t.id}">${ST.plan[t.id]?'✓':''}</button><span style="flex:1"><b style="${ST.plan[t.id]?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</b></span></div>`).join('')}</div>`;
-R.progress=()=>{const heard=Object.values(ST.pod).filter(p=>p.done).length;const bar=(l,a,b)=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)"><span>${l}</span><span>${a}/${b}</span></div><div class="bar"><i style="width:${b?Math.round(100*a/b):0}%"></i></div></div>`;return `<h1 class="sec" style="margin-top:0">تقدمي</h1><div class="card">${bar('حلقات سمعتها',heard,D.podcast.length)}${bar('بطاقات',Object.keys(ST.cards).length,D.cards.reduce((n,d)=>n+d.items.length,0))}${bar('أسئلة',Object.keys(ST.ans).length,D.study.reduce((n,b)=>n+b.items.length,0))}</div>`};
+R.plan=()=>{const done=D.plan.filter(t=>ST.plan[t.id]).length;const pct=D.plan.length?Math.round(done/D.plan.length*100):0;
+return `<h1 class="sec" style="margin-top:0">خطتي</h1><p class="sub" style="color:var(--muted)">${ad(done)} من ${ad(D.plan.length)} خلصتهم</p>
+<div class="bar" style="margin:10px 0 16px"><i style="width:${pct}%"></i></div>
+<div class="card">${D.plan.map(t=>`<div class="li"><div class="t"><b style="${ST.plan[t.id]?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</b><span>${ST.plan[t.id]?'خلصتها':'لسه'}</span></div><button class="tick${ST.plan[t.id]?' on':''}" data-plan="${esc(t.id)}">✓</button></div>`).join('')}</div>
+<div class="card mt2"><h3>مهمة جديدة</h3><div class="row wrap"><input class="inp" id="newtask" placeholder="اكتب المهمة" style="flex:1;min-width:150px"><button class="btn" data-act="addtask">إضافة</button></div></div>`;};
+R.progress=()=>{const heard=Object.values(ST.pod||{}).filter(p=>p.done).length;const ans=Object.keys(ST.ans||{}).length;const done=D.plan.filter(t=>ST.plan[t.id]).length;const pct=D.plan.length?Math.round(done/D.plan.length*100):0;
+const kpi=(k,v)=>`<div class="card" style="text-align:center"><div style="font-size:12.5px;color:var(--muted);font-weight:700">${k}</div><div style="font-size:28px;font-weight:800;margin-top:6px">${v}</div></div>`;
+return `<h1 class="sec" style="margin-top:0">تقدمي</h1>
+<div class="grid g3">${kpi('النقط',ad(ST.pts))}${kpi('أسئلة محلولة',ad(ans))}${kpi('حلقات اتسمعت',ad(heard))}</div>
+<div class="card mt2"><h3>خطتي</h3><div class="li"><div class="t"><b>المهام المخلصة</b><span>${ad(done)} من ${ad(D.plan.length)}</span></div><span class="badge">${ad(pct)}٪</span></div><div class="bar" style="margin-top:12px"><i style="width:${pct}%"></i></div></div>
+<div class="card mt2"><h3>البودكاست</h3><div class="li"><div class="t"><b>حلقات اتسمعت</b><span>${ad(heard)} من ${ad((D.podcast||[]).length)}</span></div></div></div>`;};
 R.badges=()=>`<h1 class="sec" style="margin-top:0">الشارات</h1><div class="grid g2">${D.badges.map(b=>`<div class="card" style="opacity:${b.on?1:.55}"><b>${esc(b.title)}</b><p class="sub" style="color:var(--muted);margin-top:6px">${esc(b.d)}</p></div>`).join('')}</div>`;
 R.saved=()=>`<h1 class="sec" style="margin-top:0">أسئلتي المحفوظة</h1><div class="card"><p class="sub" style="color:var(--muted)">${D.saved.length?'':'لسه محفظتش حاجة'}</p>${D.saved.map(s=>`<div class="pod"><b>${esc(s)}</b></div>`).join('')}</div>`;
 R.results=()=>`<h1 class="sec" style="margin-top:0">سجل النتائج</h1><div class="card">${D.results.map(r=>`<div class="pod"><span style="flex:1"><b>${esc(r.t)}</b></span><span class="tag">${esc(r.s)}</span></div>`).join('')}</div>`;
@@ -646,6 +663,15 @@ else if(a==='reset'){if(confirm('تمسح كل التقدم والنقاط؟')){
 save();paint();});
 document.addEventListener('input',function(e){if(e.target.id==='nr'){if(!ST.ui)ST.ui={};ST.ui.n=+e.target.value;var v=document.getElementById('nv');if(v)v.textContent=ad(e.target.value);save()}});
 try{if(ST.ui&&ST.ui.theme==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}
+
+document.addEventListener('click',function(e){
+var fc=e.target.closest('[data-flipc]');if(fc){ST.flip=!ST.flip;paint();return}
+var cf=e.target.closest('[data-cf]');if(cf){var d0=D.cards[0]||{items:[]};var n0=(d0.items||[]).length;if(!n0)return;ST.cf=((ST.cf||0)+ +cf.dataset.cf+n0)%n0;ST.flip=false;paint();return}
+var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+if(a==='known'){var d1=D.cards[0]||{items:[]};var n1=(d1.items||[]).length;if(!n1)return;ST.cf=((ST.cf||0)+1)%n1;ST.flip=false;ST.pts=(ST.pts||0)+1;save();paint();return}
+if(a==='addtask'){var t=document.getElementById('newtask');if(t&&t.value.trim()){D.plan.push({id:'t'+Date.now(),title:t.value.trim()});t.value='';save();paint()}return}
+if(a==='newroom'||a==='join'||a==='challenge'){alert('اللعب المباشر بيفتح لما نوصّل المزامنة.');return}
+});
 </script>
 </body>
 </html>
