@@ -12,6 +12,22 @@
 .rl.on{background:var(--primary-soft);color:var(--text)}
 .rl b{width:6px;height:6px;border-radius:2px;background:currentColor;opacity:.5}
 .mobtabs{display:none}
+.card{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1),filter .2s ease}
+.card:active{transform:translateY(1px) scale(.996)}
+.rl,.pod,.qopt,.cov{transition:.15s}
+.btn{transition:.2s}
+.qopt:hover{border-color:var(--border-2)}
+.cov:active{transform:scale(.985)}
+.plbox{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;background:var(--surface-2);border:1px solid var(--border)}
+.plbtn{width:50px;height:50px;border-radius:50%;background:var(--primary);color:#fff;border:0;display:grid;place-items:center;font-size:15px;flex:none;box-shadow:0 8px 22px -10px var(--primary-glow);transition:transform .18s cubic-bezier(.22,1,.36,1),filter .2s}
+.plbtn:active{transform:scale(.93)}
+.plsk{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:99px;background:var(--surface-3);outline:0}
+.plsk::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--primary);cursor:pointer}
+.pltime{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:center}
+.plskip{background:none;border:1px solid var(--border-2);color:var(--muted);border-radius:10px;padding:6px 8px;font-size:11px;transition:.15s}
+.plskip:hover{color:var(--text);border-color:var(--primary)}
+.rpbar{height:3px;border-radius:99px;background:var(--surface-3);margin-top:6px;overflow:hidden}
+.rpbar>i{display:block;height:100%;background:var(--primary);transition:width .2s}
 .pod{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:inherit;padding:10px 0;text-align:start;cursor:pointer}
 .pod .pl{width:40px;height:40px;border-radius:50%;background:var(--primary);display:grid;place-items:center;color:#fff;flex:none;font-size:13px}
 .qopt{display:block;width:100%;text-align:start;margin-bottom:8px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:14px;cursor:pointer}
@@ -76,7 +92,13 @@ R.podcast=()=>{const eps=D.podcast,subs=[...new Set(eps.map(e=>e.sub))];
 return `<h1 class="sec" style="margin-top:0">بودكاست</h1><p class="sub" style="color:var(--muted)">كل شابتر متشرح صوت</p>
 <div class="covs">${subs.map((s,i)=>`<button class="cov" style="--cg:linear-gradient(160deg,${["#2f6bff,#1f56e0","#7c3aed,#4c1d95","#0ea5e9,#0369a1"][i%3]})"><b>${s}</b><em style="font-style:normal;opacity:.85;font-size:12px">${eps.filter(e=>e.sub===s).length} حلقة</em></button>`).join('')}</div>
 <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">${subs[0]}</h3>${eps.map(e=>{const p=ST.pod[e.id]||{};return `<button class="pod" data-play="${e.id}"><span class="pl">▶</span><span style="flex:1"><b style="display:block;font-size:14px">${esc(e.title)}</b><span class="sub" style="color:var(--muted)">${p.done?'✓ اتسمع':p.pos?'كمّل · '+mm(p.pos):'لسه مسمعتوش'}</span></span><span class="tag">${mm(e.dur)}</span></button>`}).join('')}
-<div style="margin-top:12px"><audio id="au" controls style="width:100%" preload="none"></audio></div></div>`};
+<div class="plbox"><button class="plbtn" id="pp">▶</button>
+<span class="pltime" id="t0">٠:٠٠</span>
+<input class="plsk" id="sk" type="range" min="0" max="1000" value="0" />
+<span class="pltime" id="t1">٠:٠٠</span>
+<button class="plskip" data-skip="-10">−١٠</button><button class="plskip" data-skip="10">+١٠</button></div>
+<audio id="au" preload="none" style="display:none"></audio>
+<div class="sub" id="nowp" style="color:var(--muted);margin-top:8px">مفيش حاجة شغالة</div></div>`};
 R.study=()=>{const b=D.study[0];return `<h1 class="sec" style="margin-top:0">الأسئلة</h1><p class="sub" style="color:var(--muted)">${esc(b.title)} · ${esc(b.sub)}</p>
 <div class="card">${b.items.map((q,i)=>`<p style="font-size:14.5px;line-height:1.8;margin:0 0 12px">${esc(q.q)}</p>${q.o.map((o,j)=>{const k=b.id+i,sel=ST.ans[k];let c='qopt';if(sel!=null){if(j===q.a)c+=' ok';else if(j===sel)c+=' no'}return `<button class="${c}" data-ans="${k}" data-i="${j}" data-a="${q.a}">${esc(o)}</button>`}).join('')}${ST.ans[b.id+i]!=null?`<p class="sub" style="color:var(--ok)">✓ الصح: ${esc(q.o[q.a])}</p>`:''}`).join('')}</div>`};
 R.subjects=()=>`<h1 class="sec" style="margin-top:0">المواد</h1><div class="grid g2">${D.subjects.map(s=>`<div class="card"><b>${esc(s.name)}</b><p class="sub" style="color:var(--muted);margin-top:6px">${s.ch.length} شابتر</p></div>`).join('')}</div>`;
@@ -101,8 +123,18 @@ document.addEventListener('click',e=>{
  if(a){const k=a.dataset.ans;if(ST.ans[k]!=null)return;ST.ans[k]=+a.dataset.i;if(+a.dataset.i===+a.dataset.a){ST.pts+=2}save();paint();return}
  const f=e.target.closest('[data-flip]');if(f){f.classList.toggle('on');const k=f.dataset.flip;if(!ST.cards[k]){ST.cards[k]=1;ST.pts+=1;save()}return}
  const p=e.target.closest('[data-plan]');if(p){const k=p.dataset.plan;ST.plan[k]=!ST.plan[k];save();paint();return}
- const pl=e.target.closest('[data-play]');if(pl){const ep=D.podcast.find(x=>x.id===pl.dataset.play);const au=document.getElementById('au');au.src=ep.src;au.play();return}
+ const pl=e.target.closest('[data-play]');if(pl){load(pl.dataset.play);return}
+const sk=e.target.closest('[data-skip]');if(sk){const au=document.getElementById('au');au.currentTime=Math.max(0,(au.currentTime||0)+ +sk.dataset.skip);return}
+if(e.target.closest('#pp')){const au=document.getElementById('au');if(!au.src){const f=D.podcast[0];if(f)load(f.id)}else{au.paused?au.play():au.pause()}return}
 });
+function load(id){const ep=D.podcast.find(x=>x.id===id);const au=document.getElementById('au');au.src=ep.src;au.play().then(()=>{const p=ST.pod[id];if(p&&p.pos&&!p.done)au.currentTime=p.pos}).catch(()=>{});document.getElementById('nowp').textContent='شغال: '+ep.title;au.dataset.id=id}
+const AU=document.getElementById('au');
+AU.addEventListener('play',()=>{document.getElementById('pp').textContent='❚❚'});
+AU.addEventListener('pause',()=>{document.getElementById('pp').textContent='▶'});
+AU.addEventListener('loadedmetadata',()=>{document.getElementById('t1').textContent=mm(AU.duration)});
+AU.addEventListener('timeupdate',()=>{document.getElementById('t0').textContent=mm(AU.currentTime);const d=AU.duration||0;document.getElementById('sk').value=d?Math.round(1000*AU.currentTime/d):0;if(AU.dataset.id){ST.pod[AU.dataset.id]={pos:Math.floor(AU.currentTime),dur:Math.round(d),done:!!d&&AU.currentTime>.92*d};save()}});
+AU.addEventListener('ended',()=>{if(AU.dataset.id){ST.pod[AU.dataset.id]={pos:0,dur:Math.round(AU.duration||0),done:true};save()}paint()});
+document.getElementById('sk').addEventListener('input',ev=>{if(AU.duration)AU.currentTime=ev.target.value/1000*AU.duration});
 document.addEventListener('submit',e=>{e.preventDefault()});
 window.addEventListener('hashchange',paint);
 const FALLBACK={subjects:[{name:"النساء والتوليد",ch:["الشابتر الأول","الشابتر الثاني"]}],
