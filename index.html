@@ -375,7 +375,7 @@ const NAV=[["home","الرئيسية"],["study","الأسئلة"],["subjects","�
 const TABS=[["home","الرئيسية","⌂"],["study","الأسئلة","▤"],["podcast","بودكاست","◉"],["subjects","المواد","▦"],["plan","المزيد","☰"]];
 let D=null, ST=JSON.parse(localStorage.getItem('rq.st')||'{"pts":0,"pod":{},"plan":{},"cards":{},"ans":{}}');
 const save=()=>localStorage.setItem('rq.st',JSON.stringify(ST));
-const const AD='٠١٢٣٤٥٦٧٨٩';
+const AD='٠١٢٣٤٥٦٧٨٩';
 const ad=t=>String(t==null?'':t).replace(/[0-9]/g,d=>AD[+d]);
 function adDom(){try{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var p=n.parentNode;if(p&&/^(SCRIPT|STYLE)$/.test(p.nodeName))continue;if(/[0-9]/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/[0-9]/g,function(d){return AD[+d]})}}catch(e){}}
 mm=s=>{s=Math.max(0,Math.round(s||0));return ad(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))};
