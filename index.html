@@ -502,6 +502,17 @@ textarea.listening{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,
 :root[data-theme=light] .pf4-tabs{background:rgba(30,45,90,.05)}
 .pf4-chips .chip.pfp-load{padding:6px 11px;background:var(--surface);border-color:var(--border)}
 :root[data-theme=light] .lbv4 .trk i.hascv{background-image:linear-gradient(90deg,rgba(31,86,224,.62),rgba(59,120,255,.28)),var(--cv,none)}
+
+/* their responsive + control styles */
+.row{display:flex;gap:10px;align-items:center}
+.row.sb{justify-content:space-between}
+@media (max-width:1000px){.g3,.g4{grid-template-columns:1fr 1fr}.g21{grid-template-columns:1fr}}
+.row,.row.sb{flex-wrap:wrap}
+@media (max-width:600px){.topbar{gap:8px}.pill{padding:6px 10px}.hide-s{display:none}.card{padding:16px}h1{font-size:23px}.btn{padding:11px 14px}.tfgrid{gap:8px}.row.sb .btn{flex:none}}
+@media (max-width:380px){:root{--top-h:56px}.topbar{padding:0 10px;gap:6px}#main{padding:14px 10px 60px}.card{padding:14px;border-radius:14px}.g3,.g4{grid-template-columns:1fr 1fr;gap:10px}.g21{grid-template-columns:1fr}.kpi .v,.stat .v{font-size:26px}.pill{font-size:12px;padding:5px 8px}.topbar .pill:first-of-type{padding:5px 7px}.topbar .pill:first-of-type .t{display:none}.code{font-size:28px;letter-spacing:3px}h1{font-size:21px}.mast{padding:11px}}
+.fcmine .fcc>.row{align-items:stretch}
+.adm>.row.sb{align-items:center;gap:10px;margin-bottom:4px}
+.ar-home .row{flex-wrap:wrap}
 </style>
 </head>
 <body>
