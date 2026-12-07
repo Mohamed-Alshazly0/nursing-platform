@@ -385,6 +385,14 @@ input[type=search]:focus{border-color:var(--primary)}
 .r2-mini3{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:10px;gap:10px;margin-top:12px}
 :where(#main) .hero2 h1{background:none;-webkit-text-fill-color:currentColor;color:var(--text)}
 .r2-dbig{background:linear-gradient(135deg,#1f56e0,#3b78ff)!important;box-shadow:0 14px 36px -10px rgba(47,107,255,.55)!important}
+
+/* contrast fixes for dashboard cards (their rules are gated on [data-theme]) */
+.r2-dbig .btn{position:relative;background:#fff!important;color:#3a3ad8!important;font-weight:800;border:0}
+.r2-dbig h3,.r2-dbig .sb{color:#fff!important}
+.qa .qi{background:linear-gradient(135deg,#2f6bff,#5b8bff);color:#fff}
+.hero2 .btn.big.xl{background:#fff!important;color:#1f56e0!important;font-weight:800;border:0}
+.hero2 h1{color:#fff}
+.hero2 .sub{color:rgba(255,255,255,.86)!important}
 </style>
 </head>
 <body>
