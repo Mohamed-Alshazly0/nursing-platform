@@ -352,6 +352,39 @@ input[type=search]:focus{border-color:var(--primary)}
   .view{padding-inline:14px}
   .main{padding-bottom:90px}
 }
+
+/* section fidelity */
+.a2:empty,.ar:empty,.qar:empty{display:none}
+.qar{color:var(--muted);font-size:16.5px;line-height:1.8;margin:2px 0 14px}
+.hero2{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px 32px;background:radial-gradient(600px 220px at 85% 0,rgba(47,107,255,.22),transparent 70%),linear-gradient(135deg,var(--surface-2),var(--surface));border-color:var(--border-2)}
+.hero2 h1{font-size:34px;margin-bottom:8px}
+.qgrid{gap:16px}
+.qa{display:flex;align-items:center;gap:18px;text-align:start;padding:24px;min-height:128px;cursor:pointer;color:var(--text);width:100%;transition:transform .15s,border-color .15s}
+.qa:hover{transform:translateY(-2px);border-color:rgba(47,107,255,.5)}
+.qa .qi{width:58px;height:58px;border-radius:16px;background:var(--primary-soft);color:#7aa2ff;display:grid;place-items:center;flex:none}
+.qa .qi svg{width:28px;height:28px}
+.qa .qt{flex:1 1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.qa .qt b{font-size:18px}
+.qa .qd{color:var(--muted);font-size:14px;line-height:1.6}
+.qa .qt em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--primary-600,#7aa2ff);margin-top:2px}
+.qa .qgo{color:var(--faint);flex:none}
+.dua{line-height:1.9}
+.auth-title,.brand-title,.gate-page .auth-title,.h2txt h1,h1,h2,h3{font-family:var(--display)!important;font-weight:700;letter-spacing:-.01em}
+.hero2{background:var(--rf-grad);border-color:rgba(255,255,255,.2);box-shadow:0 22px 46px -22px var(--primary-glow)}
+.qa .qi,.rf-goalbar i,.seg button.on{background:var(--rf-grad-btn)}
+.qa .qi{color:#fff}
+:root[data-theme] .hero2{background:var(--rf-grad)!important;color:#fff!important}
+.r2-dcard{background:var(--rf-grad-soft);border:1px solid rgba(122,162,255,.25);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.r2-dcard b{font-size:15px}
+.r2-dbig{position:relative;overflow:hidden;border-radius:22px;padding:22px;margin-top:14px;color:#fff;background:linear-gradient(135deg,#1f5cff,#6a3df0 60%,#a24cff);box-shadow:0 14px 36px rgba(70,80,255,.35);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.r2-dbig:before{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.r2-dbig .tx{flex:1 1 220px;position:relative}
+.r2-dbig h3{margin:0 0 4px;font-size:21px}
+.r2-dbig .sb{opacity:.9;font-size:14px}
+:root[data-theme] .r2-dbig .sb,:root[data-theme] .r2-dbig h3{color:#fff!important}
+.r2-mini3{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:10px;gap:10px;margin-top:12px}
+:where(#main) .hero2 h1{background:none;-webkit-text-fill-color:currentColor;color:var(--text)}
+.r2-dbig{background:linear-gradient(135deg,#1f56e0,#3b78ff)!important;box-shadow:0 14px 36px -10px rgba(47,107,255,.55)!important}
 </style>
 </head>
 <body>
@@ -383,11 +416,12 @@ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const go=()=>(location.hash||'#home').slice(1);
 const C=(t,s,b)=>`<div class="card"><h3 style="margin:0 0 4px">${t}</h3>${s?`<p class="sub" style="color:var(--muted)">${s}</p>`:''}<div style="margin-top:12px">${b||''}</div></div>`;
 const R={};
-R.home=()=>`<h1 class="sec" style="margin-top:0">أهلًا محمد</h1>
-<p class="sub" style="color:var(--muted);margin-bottom:16px">مذاكرة، بطاقات، تحديات وبودكاست — كله في مكان واحد.</p>
-${C('التحدي اليومي','٥ أسئلة، محاولة واحدة، نافس الكل النهارده.',`<a class="btn" href="#daily">ابدأ دلوقتي</a>`)}
-<h2 class="sec">اختصارات</h2>
-<div class="grid g2">${[["podcast","بودكاست"],["study","بنك الأسئلة"],["cards","البطاقات"],["plan","خطتي"]].map(x=>`<a class="card" href="#${x[0]}" style="text-decoration:none;color:inherit"><b>${x[1]}</b><p class="sub" style="color:var(--muted);margin-top:6px">افتح القسم</p></a>`).join('')}</div>`;
+R.home=()=>`<div class="card hero2"><div class="h2txt"><h1>أهلاً بيك يا محمد 👋</h1><p class="sub">جاهز لمذاكرة النهارده؟ كمّل من حيث وقفت.</p></div><button class="btn big xl" data-go="study">▶ ابدأ المذاكرة</button></div>
+<div class="r2-dbig"><div class="tx"><h3>⚔️ التحدي اليومي</h3><div class="sb">٥ أسئلة، محاولة واحدة، نافس الكل النهارده.</div></div><button class="btn" data-go="daily">ابدأ دلوقتي</button></div>
+<h2 class="sec">اختصارات سريعة</h2>
+<div class="grid g2 qgrid">${[["qmis","راجع أخطاءك","ارجع للأسئلة اللي غلطت فيها وكرّرها لحد ما تتقنها.","لسه مفيش حاجة للمراجعة","study"],["exam","امتحان سريع","٢٠ سؤال بوقت ومن غير تلميحات، تقيس بيهم مستواك الحقيقي قبل الامتحان.","٢٠ سؤال","study"],["cards","البطاقات والجداول","بطاقات وجداول مقارنة للمراجعة السريعة قبل الامتحان.","مراجعة سريعة","cards"],["arena","ساحة الأصدقاء","اعمل روم أو ادخل بكود وتنافس مع صحابك على نفس الأسئلة.","العبوا سوا","arena"]].map(a=>`<button class="card qa" data-go="${a[4]}"><span class="qi">${({qmis:"🔁",exam:"⏱",cards:"🃏",arena:"⚔️"})[a[0]]}</span><span class="qt"><b>${a[1]}</b><span class="qd">${a[2]}</span><em>${a[3]}</em></span><span class="qgo">‹</span></button>`).join('')}</div>
+<div class="r2-mini3"><div class="r2-dcard"><b>🔁 مراجعة الأخطاء</b><div class="rf-mini">مفيش مراجعة مستحقة</div><button class="btn" data-go="study">افتح</button></div><div class="r2-dcard"><b>📊 إحصائياتي</b><div class="rf-mini">أقوى وأضعف الشابترات</div><button class="btn" data-go="progress">افتح</button></div><div class="r2-dcard"><b>🏅 الشارات</b><div class="rf-mini">${ad(D.badges.filter(b=>b.on).length)} / ${ad(D.badges.length)}</div><button class="btn" data-go="badges">افتح</button></div></div>
+<div class="card mt2" style="border-color:rgba(251,191,36,.35)"><div class="row"><span style="font-size:22px">🤲</span><div class="grow"><b>تذكير بالدعاء</b><div class="dua" style="margin-top:4px">اللهم اغفر للمسلمين والمسلمات، وارحم من سبقونا بالإيمان، واجعل قبورهم روضة من رياض الجنة.</div></div></div></div>`;
 R.podcast=()=>{const eps=D.podcast,subs=[...new Set(eps.map(e=>e.sub))];
 return `<h1 class="sec" style="margin-top:0">بودكاست</h1><p class="sub" style="color:var(--muted)">كل شابتر متشرح صوت</p>
 <div class="covs">${subs.map((s,i)=>`<button class="cov" style="--cg:linear-gradient(160deg,${["#2f6bff,#1f56e0","#7c3aed,#4c1d95","#0ea5e9,#0369a1"][i%3]})"><b>${s}</b><em style="font-style:normal;opacity:.85;font-size:12px">${eps.filter(e=>e.sub===s).length} حلقة</em></button>`).join('')}</div>
@@ -446,6 +480,8 @@ arena:[{name:"صاحبك التجريبي",pts:120}],board:[{name:"محمد ال
 badges:[{title:"أول خطوة",d:"تتفتح لما تحل أول بنك أسئلة.",on:false}],saved:[],results:[{t:"جلسة تجريبية",s:"٠/١"}],
 bebo:[{t:"أهلًا، أنا بيبو. اسألني عن أي نقطة في المنهج."}]};
 function norm(j){j=j||{};function arr(x){return Array.isArray(x)?x:[]}var o={};o.site=j.site||{};o.subjects=arr(j.subjects).map(function(s){return {name:s.name,ch:arr(s.chapters||s.ch)}});o.podcast=arr(j.podcast).map(function(p){return {id:p.id,title:p.title,sub:p.subject||p.sub||'',src:p.src,dur:p.dur||0}});o.study=arr(j.questions||j.study).map(function(q){return {id:q.id,title:q.title,sub:q.subject||q.sub||'',items:arr(q.items).map(function(i){return {q:i.q,o:arr(i.options||i.o),a:(typeof i.answer==='number'?i.answer:(i.a||0))}})}});o.cards=arr(j.flashcards||j.cards).map(function(c){return {id:c.id,items:arr(c.cards||c.items).map(function(x){return {f:x.front||x.f,b:x.back||x.b}})}});o.daily=arr(j.daily).map(function(d){return {q:d.q,o:arr(d.options||d.o),a:(typeof d.answer==='number'?d.answer:0)}});o.arena=arr(j.arena).map(function(a){return {name:a.name,pts:a.pts}});o.board=arr(j.leaderboard||j.board).map(function(b){return {name:b.name,pts:b.pts,me:!!b.me}});o.plan=arr(j.plan).map(function(t){return {id:t.id,title:t.title}});o.badges=arr(j.badges).map(function(b){return {title:b.title,d:b.desc||b.d||'',on:!!b.unlocked}});o.saved=arr(j.saved);o.results=arr(j.results).map(function(r){return {t:r.title||r.t||'',s:r.score||r.s||''}});o.bebo=arr(j.bebo).map(function(m){return {t:m.text||m.t||'',me:!!m.me}});return o}(function(){function start(j){try{D=j;paint()}catch(e){}}try{start(FALLBACK)}catch(e){try{document.body.innerHTML='<div style="padding:24px;color:#e9eefb;font:16px system-ui">تعذر تحميل المحتوى. جرب تحديث الصفحة.</div>'}catch(e2){}}try{fetch('content.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){try{D=norm(j);paint()}catch(e){}}).catch(function(){})}catch(e){}})();
+
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash='#'+g.dataset.go;}});
 </script>
 </body>
 </html>
