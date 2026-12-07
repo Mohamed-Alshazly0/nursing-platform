@@ -659,7 +659,7 @@ R.arena=()=>`<h1 class="sec" style="margin-top:0">ساحة الأصدقاء</h1>
 <h2 class="sec">التحديات</h2><div class="card">${D.arena.map(a=>`<div class="li"><div class="t"><b>${esc(a.name)}</b><span>${ad(a.pts)} نقطة</span></div><button class="btn sm" data-act="challenge">تحدّاه</button></div>`).join('')}</div>`;
 R.board=()=>`<h1 class="sec" style="margin-top:0">المتصدرون</h1><p class="sub" style="color:var(--muted)">أعلى ١٠ لاعبين</p>
 <div class="seg mt" style="max-width:300px"><button class="${ST.bw?'':'on'}" data-act="ball">كل الأوقات</button><button class="${ST.bw?'on':''}" data-act="bweek">الأسبوع</button></div>
-<div class="lb mt2">${D.board.map((b,i)=>`<div class="lrow${i===0?' top':''}${b.me?' me':''}"><span class="rank r${i<3?i+1:''}">${ad(i+1)}</span><div class="n">${esc(b.name)}${b.me?' <span class="tag">أنت</span>':''}<small>${ad(b.pts)} نقطة</small></div><div class="p">${ad(b.pts)}</div></div>`).join('')}</div>
+<div class="lb mt2">${D.board.map((b,i)=>`<div class="lrow${i===0?' top':''}${b.me?' me':''}"><span class="rank r${i<3?i+1:''}">${ad(i+1)}</span><div class="n">${esc(b.name)}${b.me?' <span class="tag">أنت</span>':''}</div><div class="p">${ad(b.pts)}</div></div>`).join('')}</div>
 <div class="note mt">تقدر تتحدى اللي فوقك مباشرة لو الفرق ≤ ١٥٠ نقطة. رفض التحدي = خصم ١٠ نقاط.</div>`;
 R.plan=()=>{const done=D.plan.filter(t=>ST.plan[t.id]).length;const pct=D.plan.length?Math.round(done/D.plan.length*100):0;
 return `<h1 class="sec" style="margin-top:0">خطتي</h1><p class="sub" style="color:var(--muted)">${ad(done)} من ${ad(D.plan.length)} خلصتهم</p>
