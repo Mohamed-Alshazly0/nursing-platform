@@ -689,12 +689,19 @@ return `<h1 class="sec" style="margin-top:0">تقدمي</h1>
 <div class="grid g3">${kpi('النقط',ad(ST.pts))}${kpi('أسئلة محلولة',ad(ans))}${kpi('حلقات اتسمعت',ad(heard))}</div>
 <div class="card mt2"><h3>خطتي</h3><div class="li"><div class="t"><b>المهام المخلصة</b><span>${ad(done)} من ${ad(D.plan.length)}</span></div><span class="badge">${ad(pct)}٪</span></div><div class="bar" style="margin-top:12px"><i style="width:${pct}%"></i></div></div>
 <div class="card mt2"><h3>البودكاست</h3><div class="li"><div class="t"><b>حلقات اتسمعت</b><span>${ad(heard)} من ${ad((D.podcast||[]).length)}</span></div></div></div>`;};
-R.badges=()=>`<h1 class="sec" style="margin-top:0">الشارات</h1><div class="grid g2">${D.badges.map(b=>`<div class="card" style="opacity:${b.on?1:.55}"><b>${esc(b.title)}</b><p class="sub" style="color:var(--muted);margin-top:6px">${esc(b.d)}</p></div>`).join('')}</div>`;
-R.saved=()=>`<h1 class="sec" style="margin-top:0">أسئلتي المحفوظة</h1><div class="card"><p class="sub" style="color:var(--muted)">${D.saved.length?'':'لسه محفظتش حاجة'}</p>${D.saved.map(s=>`<div class="pod"><b>${esc(s)}</b></div>`).join('')}</div>`;
+R.badges=()=>{const on=D.badges.filter(b=>b.on).length;
+return `<h1 class="sec" style="margin-top:0">الشارات</h1><p class="sub" style="color:var(--muted)">${ad(on)} من ${ad(D.badges.length)} مفتوحة</p>
+<div class="grid g2">${D.badges.map(b=>`<div class="card" style="opacity:${b.on?1:.55};text-align:center"><div style="font-size:30px">${b.on?'🏅':'🔒'}</div><b style="display:block;margin-top:8px">${esc(b.title)}</b><p class="sub" style="color:var(--muted);font-size:13px;margin:6px 0 0">${esc(b.d)}</p></div>`).join('')}</div>`;};
+R.saved=()=>{const items=D.saved||[];
+return `<h1 class="sec" style="margin-top:0">أسئلتي المحفوظة</h1><p class="sub" style="color:var(--muted)">الأسئلة اللي حفظتها بترجع لها هنا</p>
+<div class="card mt2">${items.length?items.map(x=>`<div class="li"><div class="t"><b>${esc(x.q||x.title||'')}</b><span>${esc(x.sub||'')}</span></div></div>`).join(''):'<div class="empty">لسه محفظتش حاجة — دوس على النجمة جنب أي سؤال</div>'}</div>`;};
 R.results=()=>{const rs=D.results||[];
 return `<h1 class="sec" style="margin-top:0">سجل النتائج</h1><p class="sub" style="color:var(--muted)">كل جلسة بتخلصها بتتسجل هنا</p>
 <div class="card mt2">${rs.length?rs.map(r=>`<div class="li"><div class="t"><b>${esc(r.t)} · ${esc(r.s)}</b><span>${esc(r.d||'مراجعة')}</span></div></div>`).join(''):'<div class="empty">لسه ما بدأتش أي جلسة</div>'}</div>`;};
-R.bebo=()=>`<h1 class="sec" style="margin-top:0">بيبو</h1><div class="card"><div class="chat">${D.bebo.map(m=>`<div class="m ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}</div><input id="bi" placeholder="اكتب سؤالك…" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);font-family:inherit" /></div>`;
+R.bebo=()=>{const ms=D.bebo||[];
+return `<h1 class="sec" style="margin-top:0">بيبو</h1><p class="sub" style="color:var(--muted)">مساعدك في المنهج</p>
+<div class="card"><div class="chat">${ms.map(m=>`<div class="m${m.me?' me':''}">${esc(m.t)}</div>`).join('')}</div>
+<div class="row mt"><input class="inp" id="beboin" placeholder="اكتب سؤالك…" style="flex:1;min-width:140px"><button class="btn" data-act="bebosend">إرسال</button></div></div>`;};
 R.profile=()=>`<h1 class="sec" style="margin-top:0">الملف الشخصي</h1><div class="card"><div class="pod"><span style="flex:1"><b>محمد الشاذلي</b><span class="sub" style="color:var(--muted);display:block">السنة الرابعة</span></span><span class="tag">${ST.pts} نقطة</span></div></div>`;
 R.settings=()=>{const ui=ST.ui||{};
 const row=(t,sub,a,on)=>`<div class="li"><div class="t"><b>${t}</b><span>${sub}</span></div><button class="toggle${on?' on':''}" data-act="${a}" aria-label="${t}"></button></div>`;
@@ -767,6 +774,11 @@ if(a==='newroom'||a==='join'||a==='challenge'){alert('اللعب المباشر 
 });
 
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='ball'){ST.bw=false;paint()}if(b.dataset.act==='bweek'){ST.bw=true;paint()}});
+
+document.addEventListener('click',function(e){
+var b=e.target.closest('[data-act]');if(!b)return;
+if(b.dataset.act==='bebosend'){var t=document.getElementById('beboin');if(t&&t.value.trim()){D.bebo.push({t:t.value.trim(),me:true});D.bebo.push({t:'لسه مش متوصل بالذكاء الاصطناعي — ده رد تجريبي.',me:false});t.value='';paint()}return}
+});
 </script>
 </body>
 </html>
