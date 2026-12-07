@@ -691,7 +691,9 @@ return `<h1 class="sec" style="margin-top:0">تقدمي</h1>
 <div class="card mt2"><h3>البودكاست</h3><div class="li"><div class="t"><b>حلقات اتسمعت</b><span>${ad(heard)} من ${ad((D.podcast||[]).length)}</span></div></div></div>`;};
 R.badges=()=>`<h1 class="sec" style="margin-top:0">الشارات</h1><div class="grid g2">${D.badges.map(b=>`<div class="card" style="opacity:${b.on?1:.55}"><b>${esc(b.title)}</b><p class="sub" style="color:var(--muted);margin-top:6px">${esc(b.d)}</p></div>`).join('')}</div>`;
 R.saved=()=>`<h1 class="sec" style="margin-top:0">أسئلتي المحفوظة</h1><div class="card"><p class="sub" style="color:var(--muted)">${D.saved.length?'':'لسه محفظتش حاجة'}</p>${D.saved.map(s=>`<div class="pod"><b>${esc(s)}</b></div>`).join('')}</div>`;
-R.results=()=>`<h1 class="sec" style="margin-top:0">سجل النتائج</h1><div class="card">${D.results.map(r=>`<div class="pod"><span style="flex:1"><b>${esc(r.t)}</b></span><span class="tag">${esc(r.s)}</span></div>`).join('')}</div>`;
+R.results=()=>{const rs=D.results||[];
+return `<h1 class="sec" style="margin-top:0">سجل النتائج</h1><p class="sub" style="color:var(--muted)">كل جلسة بتخلصها بتتسجل هنا</p>
+<div class="card mt2">${rs.length?rs.map(r=>`<div class="li"><div class="t"><b>${esc(r.t)} · ${esc(r.s)}</b><span>${esc(r.d||'مراجعة')}</span></div></div>`).join(''):'<div class="empty">لسه ما بدأتش أي جلسة</div>'}</div>`;};
 R.bebo=()=>`<h1 class="sec" style="margin-top:0">بيبو</h1><div class="card"><div class="chat">${D.bebo.map(m=>`<div class="m ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}</div><input id="bi" placeholder="اكتب سؤالك…" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);font-family:inherit" /></div>`;
 R.profile=()=>`<h1 class="sec" style="margin-top:0">الملف الشخصي</h1><div class="card"><div class="pod"><span style="flex:1"><b>محمد الشاذلي</b><span class="sub" style="color:var(--muted);display:block">السنة الرابعة</span></span><span class="tag">${ST.pts} نقطة</span></div></div>`;
 R.settings=()=>{const ui=ST.ui||{};
