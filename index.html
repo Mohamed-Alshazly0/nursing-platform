@@ -113,7 +113,7 @@ R.saved=()=>`<h1 class="sec" style="margin-top:0">أسئلتي المحفوظة<
 R.results=()=>`<h1 class="sec" style="margin-top:0">سجل النتائج</h1><div class="card">${D.results.map(r=>`<div class="pod"><span style="flex:1"><b>${esc(r.t)}</b></span><span class="tag">${esc(r.s)}</span></div>`).join('')}</div>`;
 R.bebo=()=>`<h1 class="sec" style="margin-top:0">بيبو</h1><div class="card"><div class="chat">${D.bebo.map(m=>`<div class="m ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}</div><input id="bi" placeholder="اكتب سؤالك…" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);font-family:inherit" /></div>`;
 R.profile=()=>`<h1 class="sec" style="margin-top:0">الملف الشخصي</h1><div class="card"><div class="pod"><span style="flex:1"><b>محمد الشاذلي</b><span class="sub" style="color:var(--muted);display:block">السنة الرابعة</span></span><span class="tag">${ST.pts} نقطة</span></div></div>`;
-R.settings=()=>`<h1 class="sec" style="margin-top:0">الإعدادات</h1>${C('المحتوى','كل الأقسام بتقرأ من ملف data.json منفصل.',`<code style="color:var(--primary)">data.json</code>`)}${C('البيانات','تقدمك محفوظ على جهازك.',`<button class="btn" onclick="localStorage.clear();location.reload()">مسح بياناتي</button>`)}`;
+R.settings=()=>`<h1 class="sec" style="margin-top:0">الإعدادات</h1>${C('المحتوى','كل الأقسام بتقرأ من ملف content.json منفصل.',`<code style="color:var(--primary)">content.json</code>`)}${C('البيانات','تقدمك محفوظ على جهازك.',`<button class="btn" onclick="localStorage.clear();location.reload()">مسح بياناتي</button>`)}`;
 function paint(){const cur=go();document.getElementById('nav').innerHTML=NAV.map(n=>`<a class="rl ${n[0]===cur?'on':''}" href="#${n[0]}"><b></b>${n[1]}</a>`).join('');
 document.getElementById('tabs').innerHTML=TABS.map(t=>`<a class="${t[0]===cur?'on':''}" href="#${t[0]}"><i>${t[2]}</i>${t[1]}</a>`).join('');
 const label=(NAV.find(n=>n[0]===cur)||NAV[0])[1];document.getElementById('ttl').textContent=label;document.getElementById('pts').textContent=ST.pts+' نقطة';
@@ -145,7 +145,7 @@ daily:[{q:"أي العلامات دي مش من علامات الخطر بعد �
 arena:[{name:"صاحبك التجريبي",pts:120}],board:[{name:"محمد الشاذلي",pts:0}],plan:[{id:"t1",title:"راجع شابتر النفاس"}],
 badges:[{title:"أول خطوة",d:"تتفتح لما تحل أول بنك أسئلة.",on:false}],saved:[],results:[{t:"جلسة تجريبية",s:"٠/١"}],
 bebo:[{t:"أهلًا، أنا بيبو. اسألني عن أي نقطة في المنهج."}]};
-fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>FALLBACK).then(j=>{D=j;paint()});
+(function(){var srcs=['data.json','content.json'];function start(j){try{D=j;paint()}catch(e){try{D=FALLBACK;paint()}catch(e2){document.body.innerHTML='<div style="padding:24px;color:#e9eefb;font:16px system-ui">تعذر تحميل المحتوى. جرب تحديث الصفحة.</div>'}}}function next(i){if(i>=srcs.length){start(FALLBACK);return}fetch(srcs[i],{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){next(i+1)})}next(0)})();
 </script>
 </body>
 </html>
