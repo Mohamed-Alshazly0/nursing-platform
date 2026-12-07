@@ -882,7 +882,7 @@ function boot() {
   fetch('content.json', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : Promise.reject(new Error('content.json')))
     .then(json => { BASE = json; if (!beboMsgs) { beboMsgs = (json.bebo || []).slice(); store.set(LS.bebo, beboMsgs); } })
-    .catch(() => { BASE = { site: { name: 'منصة التمريض' } }; })
+    .catch(() => { BASE = (typeof window !== 'undefined' && window.__CONTENT__) ? window.__CONTENT__ : { site: { name: 'منصة التمريض' } }; })
     .then(() => {
       if (BASE.site) {
         document.getElementById('brandName').textContent = BASE.site.name || 'منصة التمريض';
