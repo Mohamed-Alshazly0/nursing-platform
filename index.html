@@ -594,6 +594,8 @@ textarea.listening{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,
 .cov-t{position:relative;font-size:23px}
 .cov-n{position:absolute;bottom:14px;inset-inline-start:14px;margin:0}
 .cov-n{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);bottom:auto;top:9px;inset-inline-start:auto;left:9px;right:auto;font-size:10.5px;padding:2px 8px}
+.cov .cov-t{line-height:1.35;margin-top:6px}
+.cov .cov-ic{font-size:26px;line-height:1}
 </style>
 </head>
 <body>
@@ -658,7 +660,7 @@ ${(q.items||[]).map((it,i)=>`<p style="font-size:14.5px;line-height:1.8;margin:0
 R.subjects=()=>`<h1 class="sec" style="margin-top:0">المواد</h1><p class="sub" style="color:var(--muted)">اختار موضوع وابدأ</p>
 <div class="covs">${D.subjects.map((x,i)=>`<button class="cov${i===0?' sel':''}" style="--cg:linear-gradient(160deg,${["#2f6bff,#1f56e0","#7c3aed,#4c1d95","#0ea5e9,#0369a1"][i%3]})"><span class="cov-ic">${x.icon||'📘'}</span><b class="cov-t">${esc(x.name)}</b><small class="cov-s">${esc((x.ch[0]||''))}</small><em class="cov-n">${ad(x.ch.length)} شابتر</em></button>`).join('')}</div>
 <div class="covdots">${D.subjects.map((x,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>
-<div class="grid g3 mt2">${D.subjects.map(x=>`<div class="card"><h3 style="margin:0 0 10px">${x.icon||''} ${esc(x.name)}</h3>${x.ch.map(c=>`<div class="li"><div class="t"><b>${esc(c)}</b></div></div>`).join('')}</div>`).join('')}</div>`;
+<div class="grid mt2">${D.subjects.map(x=>`<div class="card"><h3 style="margin:0 0 10px">${x.icon||''} ${esc(x.name)}</h3>${x.ch.map(c=>`<div class="li"><div class="t"><b>${esc(c)}</b></div></div>`).join('')}</div>`).join('')}</div>`;
 R.cards=()=>{const d=D.cards[0]||{title:'',items:[]};const items=d.items||[];const k=Math.min(ST.cf||0,Math.max(0,items.length-1));const c=items[k]||{f:'',b:''};const flipped=!!ST.flip;
 return `<h1 class="sec" style="margin-top:0">البطاقات</h1><p class="sub" style="color:var(--muted)">دوس على الكارت يقلب</p>
 <div class="row sb wrap" style="margin-bottom:10px"><span class="badge">${ad(k+1)} / ${ad(items.length)}</span><span class="chip">${esc(d.title)}</span></div>
