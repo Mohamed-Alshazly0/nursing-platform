@@ -375,7 +375,10 @@ const NAV=[["home","الرئيسية"],["study","الأسئلة"],["subjects","�
 const TABS=[["home","الرئيسية","⌂"],["study","الأسئلة","▤"],["podcast","بودكاست","◉"],["subjects","المواد","▦"],["plan","المزيد","☰"]];
 let D=null, ST=JSON.parse(localStorage.getItem('rq.st')||'{"pts":0,"pod":{},"plan":{},"cards":{},"ans":{}}');
 const save=()=>localStorage.setItem('rq.st',JSON.stringify(ST));
-const mm=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const const AD='٠١٢٣٤٥٦٧٨٩';
+const ad=t=>String(t==null?'':t).replace(/[0-9]/g,d=>AD[+d]);
+function adDom(){try{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var p=n.parentNode;if(p&&/^(SCRIPT|STYLE)$/.test(p.nodeName))continue;if(/[0-9]/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/[0-9]/g,function(d){return AD[+d]})}}catch(e){}}
+mm=s=>{s=Math.max(0,Math.round(s||0));return ad(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))};
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const go=()=>(location.hash||'#home').slice(1);
 const C=(t,s,b)=>`<div class="card"><h3 style="margin:0 0 4px">${t}</h3>${s?`<p class="sub" style="color:var(--muted)">${s}</p>`:''}<div style="margin-top:12px">${b||''}</div></div>`;
@@ -414,7 +417,7 @@ R.settings=()=>`<h1 class="sec" style="margin-top:0">الإعدادات</h1>${C(
 function paint(){const cur=go();document.getElementById('nav').innerHTML=NAV.map(n=>`<a class="rl ${n[0]===cur?'on':''}" href="#${n[0]}"><b></b>${n[1]}</a>`).join('');
 document.getElementById('tabs').innerHTML=TABS.map(t=>`<a class="${t[0]===cur?'on':''}" href="#${t[0]}"><i>${t[2]}</i>${t[1]}</a>`).join('');
 const label=(NAV.find(n=>n[0]===cur)||NAV[0])[1];document.getElementById('ttl').textContent=label;document.getElementById('pts').textContent=ST.pts+' نقطة';
-var __h='';try{__h=(R[cur]||R.home)()}catch(__e){__h='<h1 class="sec" style="margin-top:0">'+label+'</h1><div class="card"><p class="sub" style="color:var(--muted)">القسم ده فيه مشكلة في بياناته.</p></div>'}document.getElementById('app').innerHTML=__h;try{wire()}catch(__e2){}}
+var __h='';try{__h=(R[cur]||R.home)()}catch(__e){__h='<h1 class="sec" style="margin-top:0">'+label+'</h1><div class="card"><p class="sub" style="color:var(--muted)">القسم ده فيه مشكلة في بياناته.</p></div>'}document.getElementById('app').innerHTML=__h;try{wire()}catch(__e2){}try{adDom()}catch(__e3){}}
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-ans]');
  if(a){const k=a.dataset.ans;if(ST.ans[k]!=null)return;ST.ans[k]=+a.dataset.i;if(+a.dataset.i===+a.dataset.a){ST.pts+=2}save();paint();return}
