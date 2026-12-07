@@ -3,55 +3,117 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0a0f1e" />
-<title>منصة التمريض — نسخة تجريبية</title>
-<link rel="stylesheet" href="styles.css" />
+<meta name="theme-color" content="#070b16" />
+<title>رفيق — بنك أسئلة التمريض</title>
+<link rel="stylesheet" href="https://rafiq-nursing.com/_next/static/css/ed390e327a557de6.css" />
+<style>
+.rl{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;color:var(--muted);font-size:13.5px;text-decoration:none}
+.rl:hover{background:var(--surface);color:var(--text)}
+.rl.on{background:var(--primary-soft);color:var(--text)}
+.rl b{width:6px;height:6px;border-radius:2px;background:currentColor;opacity:.5}
+.mobtabs{display:none}
+.pod{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:inherit;padding:10px 0;text-align:start;cursor:pointer}
+.pod .pl{width:40px;height:40px;border-radius:50%;background:var(--primary);display:grid;place-items:center;color:#fff;flex:none;font-size:13px}
+.qopt{display:block;width:100%;text-align:start;margin-bottom:8px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:14px;cursor:pointer}
+.qopt.ok{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.12)}
+.qopt.no{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
+.flip{height:150px;perspective:900px;cursor:pointer;margin-bottom:10px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface);backface-visibility:hidden}
+.flip .b{transform:rotateY(180deg);background:var(--surface-2)}
+.bar{height:8px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--primary)}
+.tick{width:34px;height:34px;border-radius:10px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);flex:none}
+.tick.on{background:var(--primary);border-color:transparent;color:#fff}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.chat .m{max-width:85%;padding:10px 13px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);font-size:13.5px;line-height:1.7}
+.chat .me{align-self:flex-start;background:var(--primary-soft);border-color:transparent}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .mobtabs{position:fixed;inset-inline:0;bottom:0;display:flex;gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--border);backdrop-filter:blur(12px);z-index:60}
+  .mobtabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--faint);text-decoration:none;padding:6px 2px;border-radius:12px}
+  .mobtabs a.on{color:var(--primary);background:var(--primary-soft)}
+  .mobtabs i{font-style:normal;font-size:16px}
+  .view{padding-inline:14px}
+  .main{padding-bottom:90px}
+}
+</style>
 </head>
 <body>
-<div class="shell">
-  <aside class="side" id="side">
-    <a class="brand" href="#/home">
-      <span class="brand-mark">ن</span>
-      <span class="brand-txt"><b id="brandName">منصة التمريض</b><small id="brandTag">نسخة تجريبية</small></span>
-    </a>
-    <nav class="side-nav" id="sideNav"></nav>
-    <div class="side-foot">
-      <button class="ghost-btn" data-act="theme">تبديل الوضع</button>
-      <p class="tiny">كل المحتوى تجريبي ومحفوظ في ملف <code>content.json</code></p>
-    </div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="toplogo" style="font-weight:800;font-size:19px;padding:6px 10px 14px">رفيق</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sub" style="font-size:11px;color:var(--faint);padding:10px">كل المحتوى عينة تجريبية</div>
   </aside>
-
   <div class="main">
-    <header class="top">
-      <button class="icon-btn" id="menuBtn" aria-label="القائمة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <div class="top-t">
-        <h1 id="pageTitle">الرئيسية</h1>
-        <p id="pageSub"></p>
-      </div>
-      <div class="top-actions">
-        <span class="pill" id="ptsPill">٠ نقطة</span>
-      </div>
+    <header class="topbar">
+      <b id="ttl" style="font-size:15px">الرئيسية</b>
+      <span class="tag" id="pts" style="margin-inline-start:auto">٠ نقطة</span>
     </header>
-
-    <main id="app" class="view"></main>
-
-    <nav class="tabbar" id="tabbar"></nav>
+    <main class="view" id="app" style="padding:18px"></main>
+    <nav class="mobtabs" id="tabs"></nav>
   </div>
 </div>
-
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-in">
-    <div class="sheet-head"><b>كل الأقسام</b><button class="icon-btn" data-act="closeSheet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-    <div class="sheet-grid" id="sheetGrid"></div>
-  </div>
-</div>
-
-<div class="modal" id="modal" hidden>
-  <div class="modal-in" id="modalIn"></div>
-</div>
-
-<div class="toast" id="toast" hidden></div>
-
-<script src="app.js"></script>
+<script>
+const NAV=[["home","الرئيسية"],["study","الأسئلة"],["subjects","المواد"],["cards","البطاقات"],["arena","الأصدقاء"],["board","المتصدرون"],["daily","التحدي اليومي"],["podcast","بودكاست"],["bebo","بيبو"],["plan","خطتي"],["progress","تقدمي"],["badges","الشارات"],["saved","أسئلتي"],["results","سجل النتائج"],["profile","الملف الشخصي"],["settings","الإعدادات"]];
+const TABS=[["home","الرئيسية","⌂"],["study","الأسئلة","▤"],["podcast","بودكاست","◉"],["subjects","المواد","▦"],["plan","المزيد","☰"]];
+let D=null, ST=JSON.parse(localStorage.getItem('rq.st')||'{"pts":0,"pod":{},"plan":{},"cards":{},"ans":{}}');
+const save=()=>localStorage.setItem('rq.st',JSON.stringify(ST));
+const mm=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const go=()=>(location.hash||'#home').slice(1);
+const C=(t,s,b)=>`<div class="card"><h3 style="margin:0 0 4px">${t}</h3>${s?`<p class="sub" style="color:var(--muted)">${s}</p>`:''}<div style="margin-top:12px">${b||''}</div></div>`;
+const R={};
+R.home=()=>`<h1 class="sec" style="margin-top:0">أهلًا محمد</h1>
+<p class="sub" style="color:var(--muted);margin-bottom:16px">مذاكرة، بطاقات، تحديات وبودكاست — كله في مكان واحد.</p>
+${C('التحدي اليومي','٥ أسئلة، محاولة واحدة، نافس الكل النهارده.',`<a class="btn" href="#daily">ابدأ دلوقتي</a>`)}
+<h2 class="sec">اختصارات</h2>
+<div class="grid g2">${[["podcast","بودكاست"],["study","بنك الأسئلة"],["cards","البطاقات"],["plan","خطتي"]].map(x=>`<a class="card" href="#${x[0]}" style="text-decoration:none;color:inherit"><b>${x[1]}</b><p class="sub" style="color:var(--muted);margin-top:6px">افتح القسم</p></a>`).join('')}</div>`;
+R.podcast=()=>{const eps=D.podcast,subs=[...new Set(eps.map(e=>e.sub))];
+return `<h1 class="sec" style="margin-top:0">بودكاست</h1><p class="sub" style="color:var(--muted)">كل شابتر متشرح صوت</p>
+<div class="covs">${subs.map((s,i)=>`<button class="cov" style="--cg:linear-gradient(160deg,${["#2f6bff,#1f56e0","#7c3aed,#4c1d95","#0ea5e9,#0369a1"][i%3]})"><b>${s}</b><em style="font-style:normal;opacity:.85;font-size:12px">${eps.filter(e=>e.sub===s).length} حلقة</em></button>`).join('')}</div>
+<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">${subs[0]}</h3>${eps.map(e=>{const p=ST.pod[e.id]||{};return `<button class="pod" data-play="${e.id}"><span class="pl">▶</span><span style="flex:1"><b style="display:block;font-size:14px">${esc(e.title)}</b><span class="sub" style="color:var(--muted)">${p.done?'✓ اتسمع':p.pos?'كمّل · '+mm(p.pos):'لسه مسمعتوش'}</span></span><span class="tag">${mm(e.dur)}</span></button>`}).join('')}
+<div style="margin-top:12px"><audio id="au" controls style="width:100%" preload="none"></audio></div></div>`};
+R.study=()=>{const b=D.study[0];return `<h1 class="sec" style="margin-top:0">الأسئلة</h1><p class="sub" style="color:var(--muted)">${esc(b.title)} · ${esc(b.sub)}</p>
+<div class="card">${b.items.map((q,i)=>`<p style="font-size:14.5px;line-height:1.8;margin:0 0 12px">${esc(q.q)}</p>${q.o.map((o,j)=>{const k=b.id+i,sel=ST.ans[k];let c='qopt';if(sel!=null){if(j===q.a)c+=' ok';else if(j===sel)c+=' no'}return `<button class="${c}" data-ans="${k}" data-i="${j}" data-a="${q.a}">${esc(o)}</button>`}).join('')}${ST.ans[b.id+i]!=null?`<p class="sub" style="color:var(--ok)">✓ الصح: ${esc(q.o[q.a])}</p>`:''}`).join('')}</div>`};
+R.subjects=()=>`<h1 class="sec" style="margin-top:0">المواد</h1><div class="grid g2">${D.subjects.map(s=>`<div class="card"><b>${esc(s.name)}</b><p class="sub" style="color:var(--muted);margin-top:6px">${s.ch.length} شابتر</p></div>`).join('')}</div>`;
+R.cards=()=>{const d=D.cards[0];return `<h1 class="sec" style="margin-top:0">البطاقات</h1><p class="sub" style="color:var(--muted)">دوس على الكارت يقلب</p><div class="card">${d.items.map((c,i)=>`<div class="flip" data-flip="${d.id+i}"><div class="in"><div class="f">${esc(c.f)}</div><div class="f b">${esc(c.b)}</div></div></div>`).join('')}</div>`};
+R.daily=()=>{const q=D.daily[0];return `<h1 class="sec" style="margin-top:0">التحدي اليومي</h1><div class="card"><p style="font-size:14.5px;line-height:1.8;margin:0 0 12px">${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="qopt" data-ans="daily" data-i="${j}" data-a="${q.a}">${esc(o)}</button>`).join('')}</div>`};
+R.arena=()=>`<h1 class="sec" style="margin-top:0">الأصدقاء</h1><div class="card">${D.arena.map(a=>`<div class="pod"><span class="pl" style="background:var(--surface-3)">⚔</span><span style="flex:1"><b>${esc(a.name)}</b><span class="sub" style="color:var(--muted);display:block">${a.pts} نقطة</span></span><span class="tag">تحدي</span></div>`).join('')}</div>`;
+R.board=()=>`<h1 class="sec" style="margin-top:0">المتصدرون</h1><div class="card">${D.board.map((b,i)=>`<div class="pod"><span class="pl" style="background:${i===0?'var(--gold)':'var(--surface-3)'};color:${i===0?'#20180a':'#fff'}">${i+1}</span><span style="flex:1"><b>${esc(b.name)}</b></span><span class="tag">${b.pts}</span></div>`).join('')}</div>`;
+R.plan=()=>`<h1 class="sec" style="margin-top:0">خطتي</h1><div class="card">${D.plan.map(t=>`<div class="pod"><button class="tick ${ST.plan[t.id]?'on':''}" data-plan="${t.id}">${ST.plan[t.id]?'✓':''}</button><span style="flex:1"><b style="${ST.plan[t.id]?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</b></span></div>`).join('')}</div>`;
+R.progress=()=>{const heard=Object.values(ST.pod).filter(p=>p.done).length;const bar=(l,a,b)=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)"><span>${l}</span><span>${a}/${b}</span></div><div class="bar"><i style="width:${b?Math.round(100*a/b):0}%"></i></div></div>`;return `<h1 class="sec" style="margin-top:0">تقدمي</h1><div class="card">${bar('حلقات سمعتها',heard,D.podcast.length)}${bar('بطاقات',Object.keys(ST.cards).length,D.cards.reduce((n,d)=>n+d.items.length,0))}${bar('أسئلة',Object.keys(ST.ans).length,D.study.reduce((n,b)=>n+b.items.length,0))}</div>`};
+R.badges=()=>`<h1 class="sec" style="margin-top:0">الشارات</h1><div class="grid g2">${D.badges.map(b=>`<div class="card" style="opacity:${b.on?1:.55}"><b>${esc(b.title)}</b><p class="sub" style="color:var(--muted);margin-top:6px">${esc(b.d)}</p></div>`).join('')}</div>`;
+R.saved=()=>`<h1 class="sec" style="margin-top:0">أسئلتي المحفوظة</h1><div class="card"><p class="sub" style="color:var(--muted)">${D.saved.length?'':'لسه محفظتش حاجة'}</p>${D.saved.map(s=>`<div class="pod"><b>${esc(s)}</b></div>`).join('')}</div>`;
+R.results=()=>`<h1 class="sec" style="margin-top:0">سجل النتائج</h1><div class="card">${D.results.map(r=>`<div class="pod"><span style="flex:1"><b>${esc(r.t)}</b></span><span class="tag">${esc(r.s)}</span></div>`).join('')}</div>`;
+R.bebo=()=>`<h1 class="sec" style="margin-top:0">بيبو</h1><div class="card"><div class="chat">${D.bebo.map(m=>`<div class="m ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}</div><input id="bi" placeholder="اكتب سؤالك…" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);font-family:inherit" /></div>`;
+R.profile=()=>`<h1 class="sec" style="margin-top:0">الملف الشخصي</h1><div class="card"><div class="pod"><span style="flex:1"><b>محمد الشاذلي</b><span class="sub" style="color:var(--muted);display:block">السنة الرابعة</span></span><span class="tag">${ST.pts} نقطة</span></div></div>`;
+R.settings=()=>`<h1 class="sec" style="margin-top:0">الإعدادات</h1>${C('المحتوى','كل الأقسام بتقرأ من ملف data.json منفصل.',`<code style="color:var(--primary)">data.json</code>`)}${C('البيانات','تقدمك محفوظ على جهازك.',`<button class="btn" onclick="localStorage.clear();location.reload()">مسح بياناتي</button>`)}`;
+function paint(){const cur=go();document.getElementById('nav').innerHTML=NAV.map(n=>`<a class="rl ${n[0]===cur?'on':''}" href="#${n[0]}"><b></b>${n[1]}</a>`).join('');
+document.getElementById('tabs').innerHTML=TABS.map(t=>`<a class="${t[0]===cur?'on':''}" href="#${t[0]}"><i>${t[2]}</i>${t[1]}</a>`).join('');
+const label=(NAV.find(n=>n[0]===cur)||NAV[0])[1];document.getElementById('ttl').textContent=label;document.getElementById('pts').textContent=ST.pts+' نقطة';
+document.getElementById('app').innerHTML=(R[cur]||R.home)();}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-ans]');
+ if(a){const k=a.dataset.ans;if(ST.ans[k]!=null)return;ST.ans[k]=+a.dataset.i;if(+a.dataset.i===+a.dataset.a){ST.pts+=2}save();paint();return}
+ const f=e.target.closest('[data-flip]');if(f){f.classList.toggle('on');const k=f.dataset.flip;if(!ST.cards[k]){ST.cards[k]=1;ST.pts+=1;save()}return}
+ const p=e.target.closest('[data-plan]');if(p){const k=p.dataset.plan;ST.plan[k]=!ST.plan[k];save();paint();return}
+ const pl=e.target.closest('[data-play]');if(pl){const ep=D.podcast.find(x=>x.id===pl.dataset.play);const au=document.getElementById('au');au.src=ep.src;au.play();return}
+});
+document.addEventListener('submit',e=>{e.preventDefault()});
+window.addEventListener('hashchange',paint);
+const FALLBACK={subjects:[{name:"النساء والتوليد",ch:["الشابتر الأول","الشابتر الثاني"]}],
+podcast:[{id:"p1",title:"حلقة تجريبية — الشابتر الأول",sub:"النساء والتوليد",src:"sample.mp3",dur:3}],
+study:[{id:"q1",title:"بنك تجريبي",sub:"النساء والتوليد",items:[{q:"إفرازات النفاس البيضاء بتفضل لحد اليوم الكام؟",o:["اليوم العاشر","اليوم الرابع","اليوم الثالث","اليوم الأول"],a:0}]}],
+cards:[{id:"c1",items:[{f:"Lochia rubra",b:"دم أحمر غامق، من الولادة لأربع أيام."},{f:"Lochia serosa",b:"وردي مائل للأصفر، من الرابع للسابع."}]}],
+daily:[{q:"أي العلامات دي مش من علامات الخطر بعد الولادة؟",o:["إفرازات كريهة","نزيف غزير","إسهال شديد","ألم شديد"],a:2}],
+arena:[{name:"صاحبك التجريبي",pts:120}],board:[{name:"محمد الشاذلي",pts:0}],plan:[{id:"t1",title:"راجع شابتر النفاس"}],
+badges:[{title:"أول خطوة",d:"تتفتح لما تحل أول بنك أسئلة.",on:false}],saved:[],results:[{t:"جلسة تجريبية",s:"٠/١"}],
+bebo:[{t:"أهلًا، أنا بيبو. اسألني عن أي نقطة في المنهج."}]};
+fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>FALLBACK).then(j=>{D=j;paint()});
+</script>
 </body>
 </html>
