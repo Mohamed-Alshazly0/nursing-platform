@@ -597,6 +597,11 @@ textarea.listening{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,
 .cov .cov-t{line-height:1.35;margin-top:6px}
 .cov .cov-ic{font-size:26px;line-height:1}
 </style>
+<style>
+/* phone pass: keep the grid column from overflowing at narrow widths, and stop the 3-stat grid leaving a hole */
+.main{min-width:0}
+@media (max-width:520px){.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.g3>*:last-child:nth-child(odd){grid-column:1/-1}}
+</style>
 </head>
 <body>
 <div class="app">
