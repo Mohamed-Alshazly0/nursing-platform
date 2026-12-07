@@ -117,7 +117,7 @@ R.settings=()=>`<h1 class="sec" style="margin-top:0">الإعدادات</h1>${C(
 function paint(){const cur=go();document.getElementById('nav').innerHTML=NAV.map(n=>`<a class="rl ${n[0]===cur?'on':''}" href="#${n[0]}"><b></b>${n[1]}</a>`).join('');
 document.getElementById('tabs').innerHTML=TABS.map(t=>`<a class="${t[0]===cur?'on':''}" href="#${t[0]}"><i>${t[2]}</i>${t[1]}</a>`).join('');
 const label=(NAV.find(n=>n[0]===cur)||NAV[0])[1];document.getElementById('ttl').textContent=label;document.getElementById('pts').textContent=ST.pts+' نقطة';
-document.getElementById('app').innerHTML=(R[cur]||R.home)();}
+document.getElementById('app').innerHTML=(R[cur]||R.home)();wire();}
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-ans]');
  if(a){const k=a.dataset.ans;if(ST.ans[k]!=null)return;ST.ans[k]=+a.dataset.i;if(+a.dataset.i===+a.dataset.a){ST.pts+=2}save();paint();return}
@@ -128,13 +128,13 @@ const sk=e.target.closest('[data-skip]');if(sk){const au=document.getElementById
 if(e.target.closest('#pp')){const au=document.getElementById('au');if(!au.src){const f=D.podcast[0];if(f)load(f.id)}else{au.paused?au.play():au.pause()}return}
 });
 function load(id){const ep=D.podcast.find(x=>x.id===id);const au=document.getElementById('au');au.src=ep.src;au.play().then(()=>{const p=ST.pod[id];if(p&&p.pos&&!p.done)au.currentTime=p.pos}).catch(()=>{});document.getElementById('nowp').textContent='شغال: '+ep.title;au.dataset.id=id}
-const AU=document.getElementById('au');
-AU.addEventListener('play',()=>{document.getElementById('pp').textContent='❚❚'});
-AU.addEventListener('pause',()=>{document.getElementById('pp').textContent='▶'});
-AU.addEventListener('loadedmetadata',()=>{document.getElementById('t1').textContent=mm(AU.duration)});
-AU.addEventListener('timeupdate',()=>{document.getElementById('t0').textContent=mm(AU.currentTime);const d=AU.duration||0;document.getElementById('sk').value=d?Math.round(1000*AU.currentTime/d):0;if(AU.dataset.id){ST.pod[AU.dataset.id]={pos:Math.floor(AU.currentTime),dur:Math.round(d),done:!!d&&AU.currentTime>.92*d};save()}});
-AU.addEventListener('ended',()=>{if(AU.dataset.id){ST.pod[AU.dataset.id]={pos:0,dur:Math.round(AU.duration||0),done:true};save()}paint()});
-document.getElementById('sk').addEventListener('input',ev=>{if(AU.duration)AU.currentTime=ev.target.value/1000*AU.duration});
+function wire(){const AU=document.getElementById('au');if(!AU)return;
+AU.onplay=()=>{const b=document.getElementById('pp');if(b)b.textContent='❚❚'};
+AU.onpause=()=>{const b=document.getElementById('pp');if(b)b.textContent='▶'};
+AU.onloadedmetadata=()=>{const t=document.getElementById('t1');if(t)t.textContent=mm(AU.duration)};
+AU.ontimeupdate=()=>{const t=document.getElementById('t0');if(t)t.textContent=mm(AU.currentTime);const d=AU.duration||0;const sk=document.getElementById('sk');if(sk)sk.value=d?Math.round(1000*AU.currentTime/d):0;if(AU.dataset.id){ST.pod[AU.dataset.id]={pos:Math.floor(AU.currentTime),dur:Math.round(d),done:!!d&&AU.currentTime>.92*d};save()}};
+AU.onended=()=>{if(AU.dataset.id){ST.pod[AU.dataset.id]={pos:0,dur:Math.round(AU.duration||0),done:true};save()}paint()};
+const sk=document.getElementById('sk');if(sk)sk.oninput=ev=>{if(AU.duration)AU.currentTime=ev.target.value/1000*AU.duration};}
 document.addEventListener('submit',e=>{e.preventDefault()});
 window.addEventListener('hashchange',paint);
 const FALLBACK={subjects:[{name:"النساء والتوليد",ch:["الشابتر الأول","الشابتر الثاني"]}],
